@@ -1,0 +1,502 @@
+{
+ "TrialCases.lean": [
+  "trial_cases.py",
+  [
+   [
+    "TrialPrefix",
+    "a.keyAt j + 4",
+    "a.keyAt j + 3"
+   ],
+   [
+    "TrialPickLog",
+    "a.keyAt j + 2",
+    "a.keyAt j + 1"
+   ],
+   [
+    "TrialBound",
+    "a.i + 8*a.w",
+    "a.i + 7*a.w"
+   ],
+   [
+    "TrialCost",
+    "717,2",
+    "716,2"
+   ]
+  ]
+ ],
+ "RebuildCases.lean": [
+  "rebuild_cases.py",
+  [
+   [
+    "RebuildSetupC",
+    "put 14 true",
+    "put 14 false"
+   ],
+   [
+    "RebuildSetupC",
+    "put 19 true",
+    "put 19 false"
+   ],
+   [
+    "RebuildReturnB",
+    "fetch 2 7",
+    "fetch 2 6"
+   ],
+   [
+    "RebuildClear",
+    "wipe 16",
+    "wipe 15"
+   ]
+  ]
+ ],
+ "CharacterCases.lean": [
+  "character_cases.py",
+  [
+   [
+    "CharacterShip",
+    "put 7 true",
+    "put 7 false"
+   ],
+   [
+    "CharacterShip",
+    "spill 4 7",
+    "spill 5 7"
+   ],
+   [
+    "CharacterCounter",
+    "put 4 false 3",
+    "put 4 true 3"
+   ],
+   [
+    "CharacterLow",
+    "then !v else v",
+    "then v else v"
+   ]
+  ]
+ ],
+ "CompleteCases.lean": [
+  "complete_cases.py",
+  [
+   [
+    "CompleteArrange",
+    "fetch 3 4",
+    "fetch 3 5"
+   ],
+   [
+    "CompleteStore",
+    "fetch 2 0",
+    "fetch 2 1"
+   ],
+   [
+    "CompleteArrange",
+    "wipe 7",
+    "wipe 8"
+   ],
+   [
+    "CompleteStore",
+    "spill 4 2",
+    "spill 4 3"
+   ]
+  ]
+ ],
+ "CircuitCases.lean": [
+  "circuit_cases.py",
+  [
+   [
+    "CircuitFetch",
+    "fetch 7 1",
+    "fetch 7 2"
+   ],
+   [
+    "CircuitCopy",
+    "Forge.fork 5",
+    "Forge.fork 4"
+   ],
+   [
+    "CircuitDevice",
+    "put 12 (!x)",
+    "put 12 x"
+   ],
+   [
+    "CircuitAdd",
+    "put 6 true",
+    "put 6 false"
+   ]
+  ]
+ ],
+ "RoundsCases.lean": [
+  "rounds_cases.py",
+  [
+   [
+    "RoundsPrefix",
+    "b.drop (i*t)",
+    "b.drop (t+i)"
+   ],
+   [
+    "RoundsPrefix",
+    "x.drop (a+b)",
+    "x.drop (a+b+1)"
+   ],
+   [
+    "RoundsSpace",
+    "Forge.Walk u 48",
+    "Forge.Walk u 47"
+   ],
+   [
+    "RoundsCover",
+    "(Roster.ticks i::r)",
+    "(Roster.ticks (i+1)::r)"
+   ]
+  ]
+ ],
+ "DispatchCases.lean": [
+  "dispatch_cases.py",
+  [
+   [
+    "DispatchExit",
+    ".take 5 25 1 2",
+    ".take 5 25 2 1"
+   ],
+   [
+    "DispatchExit",
+    ".take 4 26 26 26",
+    ".take 4 25 26 26"
+   ],
+   [
+    "DispatchHit",
+    "Enclose.store 5 2",
+    "Enclose.store 4 2"
+   ],
+   [
+    "DispatchClear",
+    "Dispatch.clear 8",
+    "Dispatch.clear 9"
+   ]
+  ]
+ ],
+ "DetLoopCases.lean": [
+  "detloop_cases.py",
+  [
+   [
+    "DetLoopWalk",
+    "r)) 51",
+    "r)) 50"
+   ],
+   [
+    "DetLoopStorage",
+    "count P g \u2264 size",
+    "count P g < size"
+   ],
+   [
+    "DetLoopBound",
+    "v.snd \u2264 2^",
+    "v.snd < 2^"
+   ],
+   [
+    "DetLoopSpace",
+    "(Budget.fixed 7)",
+    "(Budget.fixed 6)"
+   ]
+  ]
+ ],
+ "DetGuestCases.lean": [
+  "detguest_cases.py",
+  [
+   [
+    "DetGuestMove",
+    "shift 1 5",
+    "shift 1 4"
+   ],
+   [
+    "DetGuestCopy",
+    ".put 4 true",
+    ".put 4 false"
+   ],
+   [
+    "DetGuestTotal",
+    "shift 5 2",
+    "shift 4 2"
+   ],
+   [
+    "DetGuestExit",
+    "G.length+12",
+    "G.length+11"
+   ]
+  ]
+ ],
+ "CookCases.lean": [
+  "cook_cases.py",
+  [
+   [
+    "CookHeader",
+    ".put 8 false 0",
+    ".put 8 true 0"
+   ],
+   [
+    "CookPrepare",
+    "transfer 2 1",
+    "transfer 2 0"
+   ],
+   [
+    "CookSeal",
+    "Query.empty 8",
+    "Query.empty 7"
+   ],
+   [
+    "CookComplete",
+    "(generator p) 10",
+    "(generator p) 9"
+   ]
+  ]
+ ],
+ "BoostSATCases.lean": [
+  "boostsat_cases.py",
+  [
+   [
+    "BoostSATRepeat",
+    "b.drop u",
+    "b.take u"
+   ],
+   [
+    "BoostSATReliable",
+    "b.take (fuel m y)",
+    "b.drop (fuel m y)"
+   ],
+   [
+    "BoostSATZeros",
+    "(tally (i+j)).take i",
+    "(tally (i+j)).take j"
+   ],
+   [
+    "BoostSATPlan",
+    "s.add (Budget.fixed 5)",
+    "s.add (Budget.fixed 6)"
+   ]
+  ]
+ ],
+ "IntakeCases.lean": [
+  "intake_cases.py",
+  [
+   [
+    "IntakePlace",
+    "fetch 6 15",
+    "fetch 6 14"
+   ],
+   [
+    "IntakeEnter",
+    "shift 1 21",
+    "shift 1 20"
+   ],
+   [
+    "IntakeScan",
+    "put 12 true",
+    "put 12 false"
+   ],
+   [
+    "IntakeExit",
+    "shift 18 1",
+    "shift 17 1"
+   ]
+  ]
+ ],
+ "PatchCases.lean": [
+  "patch_cases.py",
+  [
+   [
+    "PatchDirect",
+    "L \u2264 n",
+    "L+2 \u2264 n"
+   ],
+   [
+    "PatchChoose",
+    "Start.twin 5 1",
+    "Start.twin 4 1"
+   ],
+   [
+    "PatchSave",
+    "fetch 6 4",
+    "fetch 6 5"
+   ],
+   [
+    "PatchOutcome",
+    "true::w => w",
+    "true::w => z"
+   ]
+  ]
+ ],
+ "CutsCases.lean": [
+  "cuts_cases.py",
+  [
+   [
+    "CutsOrder",
+    "x.num+y.num",
+    "x.num+y.num+1"
+   ],
+   [
+    "CutsPower",
+    "y.den^r.den",
+    "y.den^r.num"
+   ],
+   [
+    "CutsChance",
+    "\u27e8k,tapes t",
+    "\u27e8k+1,tapes t"
+   ],
+   [
+    "CutsDet",
+    "e.a,e.b",
+    "e.a+1,e.b"
+   ]
+  ]
+ ],
+ "EventualCases.lean": [
+  "eventual_cases.py",
+  [
+   [
+    "EventualFill",
+    "L \u2264 n",
+    "L+1 \u2264 n"
+   ],
+   [
+    "EventualSlice",
+    "x.lower half",
+    "x.lower zero"
+   ],
+   [
+    "EventualCorollary",
+    "D n g \u2192 ordinary3",
+    "D n g \u2192 restricted3"
+   ],
+   [
+    "EventualExact",
+    "c.length = 3",
+    "c.length = 2"
+   ]
+  ]
+ ],
+ "TapeTMCases.lean": [
+  "tapetm_cases.py",
+  [
+   [
+    "TapeTMCode",
+    "loc i+1)+1",
+    "loc i+1)+2"
+   ],
+   [
+    "TapeTMStep",
+    "none :: blanks",
+    "some false :: blanks"
+   ],
+   [
+    "TapeTMSimulate",
+    "_::v::t => v",
+    "u::_::t => u"
+   ],
+   [
+    "TapeTMLift",
+    "2*m.clock.factor",
+    "3*m.clock.factor"
+   ]
+  ]
+ ],
+ "EmulateCases.lean": [
+  "emulate_cases.py",
+  [
+   [
+    "EmulateCells",
+    "false::bits s",
+    "true::bits s"
+   ],
+   [
+    "EmulateMotion",
+    "(p+4) (p+6)",
+    "(p+6) (p+4)"
+   ],
+   [
+    "EmulateTable",
+    "p+33) cs",
+    "p+32) cs"
+   ],
+   [
+    "EmulateSingle",
+    "bits s.a.here::bits s.a.past",
+    "bits s.a.past::bits s.a.here"
+   ]
+  ]
+ ],
+ "TMCallCases.lean": [
+  "tmcall_cases.py",
+  [
+   [
+    "TMCallPrefix",
+    "put 1 true 15",
+    "put 1 false 15"
+   ],
+   [
+    "TMCallRead",
+    "none::t => Emulate.bits t",
+    "none::t => []"
+   ],
+   [
+    "TMCallJudge",
+    "then 20 else 19",
+    "then 19 else 20"
+   ],
+   [
+    "TMCallResult",
+    "3*d+1",
+    "2*d+1"
+   ]
+  ]
+ ],
+ "MeasureCases.lean": [
+  "measure_cases.py",
+  [
+   [
+    "MeasureSame",
+    "b.take t",
+    "b.take (t+1)"
+   ],
+   [
+    "MeasureEvent",
+    "tapes n*i \u2264",
+    "tapes n*i+1 \u2264"
+   ],
+   [
+    "MeasureTranslate",
+    "((translate m).clock.bound x.length)",
+    "((translate m).clock.bound x.length+1)"
+   ],
+   [
+    "MeasureRisk",
+    "Risk D n",
+    "Risk (D+1) n"
+   ]
+  ]
+ ],
+ "ResizeCases.lean": [
+  "resize_cases.py",
+  [
+   [
+    "ResizeStage",
+    "fetch 6 2",
+    "fetch 6 1"
+   ],
+   [
+    "ResizeRead",
+    "Forge.put 2 v",
+    "Forge.put 2 (!v)"
+   ],
+   [
+    "ResizeWord",
+    "readBit x 0 ::",
+    "readBit x 1 ::"
+   ],
+   [
+    "ResizeHeader",
+    "Forge.put 7 false",
+    "Forge.put 7 true"
+   ]
+  ]
+ ]
+}

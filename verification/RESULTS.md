@@ -1,0 +1,10 @@
+# Preflight • 15 December 2026
+The proof core of this candidate is identical to the 0.5.0-pre.1 review build. A fresh Intel macOS replay of that build exited 0 in 1,250 seconds without a timing wrapper. All 1,919 verifier inputs are unchanged. The complete verifier output matched both earlier runs described below. No outside-host reproduction is claimed.
+
+Fresh builds in separate temporary directories on one Intel Mac. No external replication claimed. Both runs reached PASS complete replay. The verifier output from package checks through completion agreed, excluding platform-specific preambles and timing. Lean 4.0.0 ec941735c80d, Python 3.13.5. All 1,863 original proof modules matched the preserved source.
+
+- Linux x86-64 in local Docker, Python slim, read-only tools and inputs, 3 GiB temporary filesystem, no networking. 1,418.25 s elapsed. Cgroup peak observed at least 1,406,164,992 bytes. About 190 MiB tmpfs usage at 1,863 objects. Tested the extracted toolchain and scripts/linux.sh. The convenience fetch wrapper and hosted workflow have not been run.
+- Intel macOS Darwin 24.6.0, 1,233.77 s elapsed. After the final verifier marker the time -l wrapper returned 1 on denied kernel statistics. This also happened timing a successful no-op. No separate child exit or Mac memory peak recorded. Use the unwrapped command and require a clean exit on replication.
+- Both runs reported 5,614 public theorems, zero cached, eight private lemmas and 4,803 named definition/type checks. No axiom dependencies reported for SatReview.Gen.Hist.VM.Standard.manuscript or SatReview.Gen.Hist.VM.Standard.sheldonYoung. All 84 altered inputs rejected. Passed 384 encoding cases and 46,410 comparisons with a separate sparse-tape interpreter. Independent integrity controls rejected a modified source and mismatched compiler.
+
+These overlapping runs do not benchmark the reduction. The compiler, kernel, operating environment and interpretation of the definitions remain trust boundaries. Neither prior-art correctness nor every detail of the explanatory proof follows from these checks.

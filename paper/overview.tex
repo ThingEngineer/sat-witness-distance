@@ -1,0 +1,256 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.27in,textheight=8.86in,headheight=15pt,headsep=17pt,footskip=29pt,top=1.12in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{23,57,85}
+\definecolor{accent}{RGB}{0,99,104}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Approximating satisfying assignments beyond half},
+pdfauthor={Joshua Campbell},pdfsubject={Mathematical overview}]{hyperref}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}Approximating satisfying assignments beyond half\hfil Draft 4, revised}\vskip5pt{\color{accent}\hrule height .48pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}15 December 2026\hfil Proof artifact (reserved) \href{https://doi.org/10.5281/zenodo.25254400}{10.5281/zenodo.25254400}\hfil\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\def\ps@front{\ps@draft\def\@oddhead{}\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.7ex plus -.3ex minus -.2ex}{.6ex plus .15ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
+\makeatother
+\pagestyle{draft}
+\raggedbottom
+\linespread{1.055}\selectfont
+\setlength\parindent{1em}
+\setlength\parskip{2.4pt plus .4pt}
+\setlength\emergencystretch{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\SAT}{3-SAT}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\prob}{\mathbb{P}}
+\newcommand{\Maj}{\operatorname{Maj}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\intro}[1]{\par\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{front}
+\noindent{\sffamily\small\bfseries\color{accent}MATHEMATICAL OVERVIEW\hfill DRAFT 4, REVISED}\par
+\vspace{5pt}{\color{accent}\hrule height .7pt}\vspace{15pt}
+\noindent{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}Approximating satisfying assignments\\beyond half\par}
+\vspace{7pt}
+\noindent{\large Joshua Campbell}\quad Independent Researcher\quad
+\href{https://orcid.org/0009-0005-8612-7487}{\small 0009-0005-8612-7487}\par
+\vspace{7pt}
+\intro{The problem.}
+A satisfying assignment is a certificate that a Boolean formula has a
+solution. Suppose we allow a much weaker output. For a satisfiable
+3-CNF $G$ with $N$ explicitly declared variables, ask for just one binary
+word $z$ of length $N$ with
+\[
+ \min_{G(y)=1} d_H(z,y)\le\lfloor N/2\rfloor .
+\]
+The word need not satisfy a single clause. One cannot offer both $z$ and
+its complement, since one of these always meets the bound. The same
+algorithm must work on every satisfiable input, with no accuracy required
+on unsatisfiable inputs. Each call has a polynomial clock.
+
+\intro{A small instance.}
+Take $(x_1)\land(x_2)\land(x_3)\land(x_4)\land(x_5)$ with five variables.
+Its only satisfying assignment is $11111$. The word $11100$ makes two
+errors and succeeds at half. The word $11000$ makes three and fails.
+For $\alpha=1/4$ the larger cutoff is
+$\lfloor 2.5+5^{1/4}\rfloor=3$, so now both succeed. A fair random word
+meets the half cutoff in exactly $1+5+10=16$ of 32 cases. This illustrates
+why even a small fixed gain above probability $1/2$ is interesting.
+
+\intro{The claims.}
+At exact half, success with probability at least $p$ on every promised
+input for any fixed $p\in(1/2,1)$ is equivalent to $\RP=\NP$, even on
+the unique-solution promise. Uniform success tending to one gives the
+same equivalence. Deterministically, allowing $\lfloor N/2+N^\alpha\rfloor$
+errors for fixed $0<\alpha<1/2$ is equivalent to $\PP=\NP$. Both results
+hold on the restricted class below, with Lean proofs for clocked machines.
+
+\intro{Overlap.}
+For Sheldon and Young's question on ordinary 3-SAT,
+\href{https://doi.org/10.5281/zenodo.24950996}{Bennet Luis Koch (7 December 2026)}
+and \href{https://doi.org/10.5281/zenodo.25232506}{Eiichi Mizohata (15 December 2026)}
+give stronger deterministic bounds. Their preprints also treat triples
+of distinct variables. Mizohata's Theorem~2.2 at $c=0$ covers fixed
+advantage even on unique inputs. Both report selected Lean checks.
+Here we focus on end-to-end verification and enforcing the restrictions
+on page 2 throughout candidate compression.
+
+\clearpage
+\section*{1\quad How to remove candidates}
+Number the $2^n$ assignments of a source formula $F$ by their binary
+ranks. After several steps let $K$ denote the number of remaining ranks,
+including assignments that fail $F$. An injection $\pi$ maps each new
+rank to its original assignment. A rank is good when $F(\pi(j))=1$.
+A query encodes exactly these good ranks, each with a unique extension
+to all query variables. We call such an extension a lift.
+
+\intro{Deleting a periodic pattern.}
+Use a fixed power of two $T$ and stop when $K<2T$. Otherwise write
+$K=qT+t$ with $0\le t<T$. Delete the same fraction $f\le1/2$ of residue
+classes in every full period. Preserve the tail of $t$ ranks. The count
+falls by $f(K-t)\ge fK/2$. If $g$ lists the $b=(1-f)T$ surviving residues
+in order, the new rank $j$ maps to the previous one by
+\[
+ \phi(j)=\begin{cases}
+ T\lfloor j/b\rfloor +g(j\bmod b)&j<qb,\\
+ qT+j-qb&qb\le j<qb+t .
+ \end{cases}
+\]
+With $K=19$ and $T=8$, delete odd residues. The survivors are the even ranks
+from $0$ through $14$, followed by $16,17,18$. New rank $5$ maps to $10$. The last
+three survive without testing their residues.
+
+\intro{Survival.}
+A deterministic answer is close to at least one lift if a good rank
+exists. Delete only ranks whose lifts could never be that close to
+this answer. We may lose some solutions, but at least one survives.
+Which solution explains the answer may change at the next call.
+To evaluate $\pi$ we apply the stored maps newest first. Each query
+contains descriptions of those maps and the original check of $F$.
+The approximator itself runs outside the query.
+
+\intro{The restricted formulas.}
+Every clause uses three distinct variables. Signed clauses are distinct
+up to ordering. The number of variables is odd and positive. Each variable
+occurs with both signs and in three to seven clauses. The incidence graph
+is connected, and remains connected on deleting any variable while keeping
+every clause vertex. All queries to the approximator meet these conditions.
+The auxiliary hash and prefix subproblems need not do so.
+
+\clearpage
+\section*{2\quad Accounting for every variable}
+With signs $+1,-1$ for true and false, the inner product of an answer and
+a lift equals $N-2d_H(z,y)$. A positive contribution means agreement.
+An arbitrary translation to 3-CNF can add so many predictable variables
+that the answer earns most of its score on them. We need an upper bound
+on the score of every lift with a given residue.
+
+\intro{Three kinds of terms.}
+Let $R$ be the low rank bit as a sign. Divide the other residue bits
+into addresses $u,v$. Ordinary arithmetic, the rank comparison and the
+source check use few positions. The large lookup tables are expressed
+relative to $R$. A tree selects the one active leaf. Only its path and
+the paths needed to read its address and data can differ from the
+default $-R$. Replace the tree labels by that default, with an error
+bound for the active paths. Other auxiliary signals are $R$ times
+functions of one address. Finally add terminals with values
+\[
+ Y_{ij}=\operatorname{Maj}(R a_i(u),R b_j(v),R)
+       =R(1+a_i(u)+b_j(v)-a_i(u)b_j(v))/2.
+\]
+
+\intro{Why thirteen?}
+Duplicate each logical clause and assign a new variable to every slot.
+Cycle implications force all copies of a label to agree. Express each
+implication by two clauses. For the third literal, use opposite signs
+of the variable immediately after the consequent in the cycle. Each terminal occurs six times before duplication.
+One extra cycle position brings the total to thirteen. Its aggregate
+answer weight $w_{ij}$ is therefore odd, even when the answer violates
+the cycle constraints. The matrix $w$ of $d^2$ terminal weights has
+Frobenius norm at least $d$.
+
+\intro{A computable prediction.}
+Putting these contributions together gives
+\[
+ N-2d_H(z,y)=R\Lambda(u,v)+E,\qquad
+ \Lambda=C+P(u)+Q(v)-a(u)^{\mathsf T}w b(v)/2.
+\]
+For source length $s$ and $H$ earlier deletions, the main paper gives
+$|E|\le1260(H+1)(s+2)^3$. The large number of table entries never appears
+in this error term. All other terms can be evaluated on formal residues,
+including residues without any good ranks.
+
+\clearpage
+\section*{3\quad Why enough candidates disappear}
+Fix the entire answer before doing any averaging. Over independent
+uniform addresses $u,u',v,v'$ take the alternating sum
+\[
+ Z=\Lambda(u,v)-\Lambda(u',v)-\Lambda(u,v')+\Lambda(u',v').
+\]
+Only the bilinear interaction remains. This removes the unknown influence
+of single-address signals even if their weights are much larger than the
+terminal weights. The distribution used here counts formal residues.
+It makes no assumption on the location or number of solutions.
+
+\intro{Choosing the signs.}
+Take a fixed matrix of centered sign columns whose uniform row has
+absolute first moment bounded below, and root second moment bounded
+above, on every unit direction. A finite net and independent sign samples
+give such a matrix. Taking tensor products grows the dimension while
+multiplying the losses. The construction in the main paper obtains a
+scale $D$ of order $s$, $d=D^L$ for a large fixed $L$ and $T\le2d^2D^2$.
+Writing $W=\|w\|_F\ge d$, centering and the tensor bounds give
+\[
+ \E|Z|\ge W/(2D^2),\qquad(\E Z^2)^{1/2}\le 2D^2W .
+\]
+Cauchy--Schwarz gives probability at least $1/(64D^8)$ that
+$|Z|\ge W/(4D^2)$. At least one of four corners then has
+$|\Lambda|\ge d/(16D^2)$. The two possible anchors give opposite signs.
+Hence the rule $R\Lambda<-d/(32D^2)$ deletes at least a $D^{-10}$
+fraction of residues for sufficiently large $D$.
+
+\intro{Why this is enough.}
+At most $2nD^{10}$ calls suffice by geometric shrinkage. Substituting
+that cap gives $|E|=O(D^{14})$ and $N=O(d^2D^{14})$. For fixed
+$\alpha<1/2$, choose $L>1000/(1/2-\alpha)$. Then
+$|E|+2N^\alpha<d/(32D^2)$ above a fixed cutoff. Every deleted lift
+has score strictly below $-2N^\alpha$. Exhaustion handles smaller inputs.
+All residues and final candidates fit into polynomial time for fixed $L$.
+Conversely, a SAT decision algorithm can extend a prefix one bit at a
+time and return a solution.
+
+\clearpage
+\section*{4\quad Why fresh random answers help}
+A good randomized call cannot in general be recognized. To make repeated
+answers comparable, first consider a source with a unique solution.
+Choose a rational $0<\delta\le p-1/2$. Use several independent pairs of
+addresses sharing one anchor. The sign columns on each side now come
+from four-wise independent binary characters.
+
+\intro{Counting rejections.}
+A fourth-moment estimate gives a constant chance of two choices for
+one block differing by at least $d/4$. With enough independent blocks,
+many such choices are likely. Fix all other choices and vary only
+pairs with a gap of at least $d/4$. The subsets taking the larger value
+that yield a sum in a given interval of width $d/5$ form an antichain,
+since adding one block increases the sum by at least $d/4$. The central
+binomial coefficient bounds their number. After using both anchors,
+every answer marks at least a $1/2-\delta/4$ fraction of residues by
+$R\Lambda<-d/10$. Choose $d=(s+2)^8$ to dominate the error.
+
+\intro{Protecting the unique rank.}
+Repeat calls on exactly the same formula with fresh coins. Delete only
+residues marked on at least a $1/2-\delta/2$ fraction of calls. The mean
+mark rate forces at least a $\delta/4$ fraction eligible. Limit deletion
+to half the residues. While the true rank remains, its own mark probability
+is at most $1/2-\delta$. With $A=\lceil8n/\delta\rceil$ stages and
+$\lceil16A/\delta^2\rceil$ calls per stage, Chebyshev's inequality bounds
+each conditional first-loss probability by $1/(16A)$. Thus recovery
+succeeds with probability at least $15/16$.
+
+\intro{Removing the promise.}
+Try random affine constraints at every relevant output length, following
+Valiant and Vazirani. At one length the chance of isolating a solution
+is at least $1/8$. Repetition and final checking give one-sided SAT
+decision. Conversely, under $\RP=\NP$, amplify one-sided prefix tests to
+find a solution with failure at most $2^{-N}$.
+
+\intro{Evidence.}
+See the full paper, Appendix B, and the Lean declarations
+\textsf{manuscript} and \textsf{sheldonYoung}. This overview omits proof
+details. The equivalences leave the underlying class equalities undecided.
+
+\intro{Contributions.}
+Joshua Campbell selected and narrowed the research direction, designed
+the iterative research method, supervised the work, helped revise arguments
+and directed verification. Generative AI contributed substantially to
+discovery, proofs, formalization and writing. See the full disclosure
+in the paper.
+
+\end{document}

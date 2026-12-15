@@ -1,0 +1,2 @@
+# Reviewing executable material
+Inspect scripts, authenticate the release digest independently and use an offline disposable environment without secrets. Never run an untrusted compiler as a privileged user. Send any suspected artifact-integrity issue privately through the agreed review channel. Include hashes and a minimal redacted reproduction. Withhold public issue reports containing confidential material.

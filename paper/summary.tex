@@ -1,0 +1,94 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.27in,textheight=8.86in,headheight=15pt,headsep=17pt,footskip=29pt,top=1.12in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{23,57,85}
+\definecolor{accent}{RGB}{0,99,104}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Approximating satisfying assignments beyond half},
+pdfauthor={Joshua Campbell},pdfsubject={Research summary}]{hyperref}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}Approximating satisfying assignments beyond half\hfil Draft 4, revised}\vskip5pt{\color{accent}\hrule height .48pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}15 December 2026\hfil Proof artifact (reserved) \href{https://doi.org/10.5281/zenodo.25254400}{10.5281/zenodo.25254400}\hfil\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\def\ps@front{\ps@draft\def\@oddhead{}\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.7ex plus -.3ex minus -.2ex}{.6ex plus .15ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
+\makeatother
+\pagestyle{draft}
+\raggedbottom
+\linespread{1.055}\selectfont
+\setlength\parindent{1em}
+\setlength\parskip{2.4pt plus .4pt}
+\setlength\emergencystretch{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\SAT}{3-SAT}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\prob}{\mathbb{P}}
+\newcommand{\Maj}{\operatorname{Maj}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\intro}[1]{\par\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{front}
+\noindent{\sffamily\small\bfseries\color{accent}RESEARCH SUMMARY\hfill DRAFT 4, REVISED}\par
+\vspace{5pt}{\color{accent}\hrule height .7pt}\vspace{15pt}
+\noindent{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}Approximating satisfying assignments\\beyond half\par}
+\vspace{7pt}
+\noindent{\large Joshua Campbell}\quad Independent Researcher\quad
+\href{https://orcid.org/0009-0005-8612-7487}{\small 0009-0005-8612-7487}\par
+\vspace{7pt}
+\intro{The question.}
+Sheldon and Young asked in 2013 whether one can efficiently return a
+single word within $\lfloor N/2\rfloor$ disagreements of some satisfying
+assignment of every satisfiable 3-CNF on $N$ variables. Count every
+declared variable. The returned word can itself fail the formula.
+Permitting two words would make the task trivial, since any word and
+its complement suffice.
+
+\intro{Randomized result.}
+At exact half, a polynomial-time algorithm succeeding with probability
+at least $p$ on each satisfiable input, for fixed $1/2<p<1$, exists if
+and only if $\RP=\NP$. This holds even for a unique-solution promise,
+and also for success tending uniformly to one.
+
+\intro{Scope and overlap.}
+The deterministic task at half or $\lfloor N/2+N^\alpha\rfloor$ errors
+for fixed $0<\alpha<1/2$ is equivalent to $\PP=\NP$. Preprints by
+\href{https://doi.org/10.5281/zenodo.24950996}{Bennet Luis Koch (7 December 2026)}
+and \href{https://doi.org/10.5281/zenodo.25232506}{Eiichi Mizohata (15 December 2026)}
+give stronger deterministic bounds on ordinary 3-SAT. Mizohata also
+covers randomized fixed advantage with a unique solution. We focus on
+end-to-end verification and a class with bounded occurrences and
+incidence connectivity preserved under deletion of any variable.
+
+\intro{Proof idea.}
+We compress surviving candidates by numbering assignments
+by rank. In the deterministic case, each answer lets us discard a
+periodic pattern of ranks while preserving at least one solution whenever
+one exists. Sparse lookups and a bilinear score account for the auxiliary
+variables. In the randomized case, try to isolate a solution, compare
+repeated answers on one unchanged query before deleting ranks, and
+verify final candidates on the original formula. Survival is probabilistic.
+
+\intro{Evidence and limits.}
+The Lean 4 development includes clocked two-tape machines, SAT
+completeness and the reverse reductions. The principal declarations
+report no axiom dependencies. The formalization proves the conclusions
+under explicit conventions. Separate review of the mathematical
+exposition, attribution and scientific novelty remains necessary.
+The results decide neither class equality and give no practical SAT
+algorithm. Joshua Campbell selected the direction, designed the research
+method, supervised the work and helped revise arguments. Generative AI
+contributed substantially to discovery, proofs, formalization, checking
+and writing. See the full disclosure in Draft 4.
+
+\smallskip
+\noindent\small\href{https://doi.org/10.4086/toc.2013.v009a022}{D. Sheldon and N. E. Young,
+\emph{Hamming Approximation of NP Witnesses}, Theory of Computing 9
+(2013), \S6, p.~700.}
+
+\end{document}

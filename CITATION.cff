@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Unpublished candidate. The software DOI 10.5281/zenodo.25254400 is reserved for the planned 1.0.0 release. Wait for publication before citing. See LICENSE.md for component scopes."
+type: software
+license: Apache-2.0
+title: "Lean proof and verification materials for Approximating satisfying assignments beyond half"
+version: "1.0.0-rc.1"
+authors:
+  - family-names: Campbell
+    given-names: Joshua
+    orcid: "https://orcid.org/0009-0005-8612-7487"
+keywords:
+  - computational complexity
+  - Boolean satisfiability
+  - Hamming distance
+  - Lean
+  - formal verification

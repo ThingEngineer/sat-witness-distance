@@ -1,0 +1,47 @@
+\begin{thebibliography}{1}
+
+\bibitem{FKN}
+Noah Fleming, Antonina Kolokolova, and Renesa Nizamee.
+\newblock Complexity of alignment and decoding problems: restrictions and
+  approximations.
+\newblock {\em Machine Translation}, 29:163--187, 2015.
+\newblock
+  \href{https://doi.org/10.1007/s10590-015-9172-5}{doi:10.1007/s10590-015-9172-5}.
+
+\bibitem{IS}
+Piotr Indyk and Stanislaw Szarek.
+\newblock Almost-{Euclidean} subspaces of {$\ell_1^N$} via tensor products: a
+  simple approach to randomness reduction, 2010.
+\newblock \href{https://arxiv.org/abs/1001.0041v2}{arXiv:1001.0041v2}.
+
+\bibitem{Koch}
+Bennet~Luis Koch.
+\newblock Deterministic {Hamming} approximation of satisfying assignments for
+  {3-SAT}.
+\newblock Zenodo preprint, 7 December 2026.
+\newblock
+  \href{https://doi.org/10.5281/zenodo.24950996}{doi:10.5281/zenodo.24950996}.
+
+\bibitem{Mizohata}
+Eiichi Mizohata.
+\newblock {Hamming} approximation of {3-SAT} witnesses at and beyond half
+  distance.
+\newblock Zenodo preprint, version 1.0, 15 December 2026.
+\newblock
+  \href{https://doi.org/10.5281/zenodo.25232506}{doi:10.5281/zenodo.25232506}.
+
+\bibitem{SY}
+Daniel Sheldon and Neal~E. Young.
+\newblock {Hamming} approximation of {NP} witnesses.
+\newblock {\em Theory of Computing}, 9(22):685--702, 2013.
+\newblock
+  \href{https://doi.org/10.4086/toc.2013.v009a022}{doi:10.4086/toc.2013.v009a022}.
+
+\bibitem{VV}
+Leslie~G. Valiant and Vijay~V. Vazirani.
+\newblock {NP} is as easy as detecting unique solutions.
+\newblock {\em Theoretical Computer Science}, 47:85--93, 1986.
+\newblock
+  \href{https://doi.org/10.1016/0304-3975(86)90135-0}{doi:10.1016/0304-3975(86)90135-0}.
+
+\end{thebibliography}

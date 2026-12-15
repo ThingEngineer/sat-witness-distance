@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+# Run at the root of an authenticated clean checkout with Docker and zstd.
+archive=lean-4.0.0-linux.tar.zst
+work=$(mktemp -d)
+echo "Toolchain scratch directory $work"
+curl -qfsSL --proto '=https' --proto-redir '=https' "https://github.com/leanprover/lean4/releases/download/v4.0.0/$archive" -o "$work/$archive"
+(cd "$work"; echo "e074c3b4e4694b2f93864e755096ffa3bcddf1b59c85154fa3cb116bdd778616  $archive" | shasum -a 256 -c -)
+zstd -dc "$work/$archive" > "$work/tool.tar"
+tar -xf "$work/tool.tar" -C "$work"
+image=python@sha256:4c2cf9917bd1cbacc5e9b07320025bdb7cdf2df7b0ceaccb55e9dd7e30987419
+docker pull --platform linux/amd64 "$image"
+docker run --platform linux/amd64 --rm --pull never --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:exec,size=3g --mount "type=bind,src=$PWD,dst=/code,readonly" --mount "type=bind,src=$work/lean-4.0.0-linux,dst=/tool,readonly" -w /code "$image" sh scripts/linux.sh /tool

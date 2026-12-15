@@ -1,0 +1,19 @@
+import RosterMeaning
+namespace SatReview.Gen.Hist.VM.Socket
+open Names Iso Aff Selector Schedule Query Forge SatReview.Gen.Hist.VM.Emit SatReview.Gen.Hist.VM.Start SatReview.Gen.Hist.VM.Trial SatReview.Gen.Hist.VM.Grove SatReview.Gen.Hist.VM.Canopy SatReview.Gen.Hist.VM.Mask SatReview.Gen.Hist.VM.Roster
+def move5 (p : Bool) := fetch 13 2 ;; spill 2 5 ;; put 5 p ;; wipe 2
+theorem move5Ok {d : Nat} (x : Aux) (g i a b m t s u c h v y w : Bits) (r : Bank)
+    (hx : short d x) :
+    Good d (move5 x.pos) (g::i::[]::[]::[]::a::b::m::[]::[]::t::s::[]::packetWord (keyA x) u::c::h::v::[]::y::w::r)
+      (g::i::[]::[]::[]::(x.pos::packetWord (keyA x) (a))::b::m::[]::[]::t::s::[]::u::c::h::v::[]::y::w::r) := by
+  have h0 := fetchAt (i:=13) (j:=2) (F:=fun U V => g::i::V::[]::[]::a::b::m::[]::[]::t::s::[]::U::c::h::v::[]::y::w::r)
+    ⟨fun V => ⟨[g,i,V,[],[],a,b,m,[],[],t,s,[]],c::h::v::[]::y::w::r,rfl,fun _ => rfl⟩,
+     fun U => ⟨[g,i],[]::[]::a::b::m::[]::[]::t::s::[]::U::c::h::v::[]::y::w::r,rfl,fun _ => rfl⟩⟩ (keyA x) (u) (hx)
+  have h1 := saveAt (i:=2) (j:=5) (F:=fun U V => g::i::U::[]::[]::V::b::m::[]::[]::t::s::[]::u::c::h::v::[]::y::w::r)
+    ⟨fun V => ⟨[g,i],[]::[]::V::b::m::[]::[]::t::s::[]::u::c::h::v::[]::y::w::r,rfl,fun _ => rfl⟩,
+     fun U => ⟨[g,i,U,[],[]],b::m::[]::[]::t::s::[]::u::c::h::v::[]::y::w::r,rfl,fun _ => rfl⟩⟩ (keyA x) (a) (hx)
+  have h2 := write d [g,i,keyA x,[],[]] (packetWord (keyA x) (a)) (b::m::[]::[]::t::s::[]::u::c::h::v::[]::y::w::r) x.pos
+  have h3 := clearAt [g,i] (keyA x) ([]::[]::(x.pos::packetWord (keyA x) (a))::b::m::[]::[]::t::s::[]::u::c::h::v::[]::y::w::r) (hx)
+  exact h0.next (h1.next (h2.next (h3)))
+#print axioms move5Ok
+end SatReview.Gen.Hist.VM.Socket

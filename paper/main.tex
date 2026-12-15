@@ -1,0 +1,1048 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.27in,textheight=8.86in,headheight=15pt,headsep=17pt,footskip=29pt,top=1.12in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{23,57,85}
+\definecolor{accent}{RGB}{0,99,104}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Approximating satisfying assignments beyond half},
+pdfauthor={Joshua Campbell},pdfsubject={Randomized approximation, restricted formulas and formal verification}]{hyperref}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}Approximating satisfying assignments beyond half\hfil Draft 4, revised}\vskip5pt{\color{accent}\hrule height .48pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}15 December 2026\hfil Proof artifact (reserved) \href{https://doi.org/10.5281/zenodo.25254400}{10.5281/zenodo.25254400}\hfil\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\def\ps@front{\ps@draft\def\@oddhead{}\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.7ex plus -.3ex minus -.2ex}{.6ex plus .15ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
+\makeatother
+\pagestyle{draft}
+\raggedbottom
+\linespread{1.055}\selectfont
+\setlength\parindent{1em}
+\setlength\parskip{2.4pt plus .4pt}
+\setlength\emergencystretch{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\SAT}{3-SAT}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\prob}{\mathbb{P}}
+\newcommand{\Maj}{\operatorname{Maj}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\intro}[1]{\par\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{front}
+\noindent{\sffamily\small\bfseries\color{accent}COMPUTATIONAL COMPLEXITY\hfill DRAFT 4, REVISED}\par
+\vspace{5pt}{\color{accent}\hrule height .7pt}\vspace{15pt}
+\noindent{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}Approximating satisfying assignments\\beyond half\par}
+\vspace{7pt}
+\noindent{\large Joshua Campbell}\quad Independent Researcher\quad
+\href{https://orcid.org/0009-0005-8612-7487}{\small 0009-0005-8612-7487}\par
+\vspace{7pt}
+\intro{Abstract.} We give end-to-end Lean 4 proofs of Hamming approximation
+results for 3-SAT, including a bounded-occurrence class whose incidence
+graph stays connected after any variable deletion. Returning one word
+within half the variables of some satisfying assignment with probability
+at least a fixed $p\in(1/2,1)$ on each promised input is equivalent in
+polynomial time to $\RP=\NP$, even under a uniqueness promise. At
+$\lfloor N/2+N^\alpha\rfloor$ errors for fixed $0<\alpha<1/2$, the
+deterministic equivalence is to $\PP=\NP$. Preprints by Koch and
+Mizohata give stronger ordinary deterministic bounds. Mizohata also
+covers the ordinary randomized result.
+
+\section{The question and the claims}
+Our focus is the restricted class $\cl$ and verification of the reductions
+for clocked Turing machines. For a satisfiable formula $G$ let
+\[
+ \Delta_G(z)=\min_{y:\,G(y)=1} d_H(z,y),\qquad z\in\{0,1\}^N .
+\]
+The output is one word. It may violate clauses. Distance counts all $N$
+variables, including all auxiliaries. Algorithms have polynomial
+clocks on all inputs, with no accuracy requirement on unsatisfiable inputs.
+Use fresh fair coins on each call. Count all explicitly declared variables, even unused ones. Ordinary \SAT{} allows width at
+most three. An answer may be close to different solutions on different runs.
+
+\begin{theorem}[Deterministic]\label{thm:d}
+Fix a real $0<\alpha<1/2$. A deterministic polynomial-time algorithm
+returning $z$ with $\Delta_G(z)\le\lfloor N/2+N^\alpha\rfloor$ on every
+satisfiable \SAT{} input exists if and only if $\PP=\NP$. The equivalence
+also holds at radius $\lfloor N/2\rfloor$.
+\end{theorem}
+\begin{theorem}[Randomized, exact half]\label{thm:r}
+Fix $1/2<p<1$. A randomized polynomial-time algorithm returning one $z$ with
+$\Delta_G(z)\le\lfloor N/2\rfloor$ with probability at least $p$ on each
+satisfiable input exists if and only if $\RP=\NP$. The equivalence persists
+if accuracy is required only on uniquely satisfiable inputs.
+\end{theorem}
+\noindent Both results hold also for clauses of exactly three literals,
+for triples of distinct variables, and for the class $\cl$ below.
+The parameters are fixed before the algorithm is chosen. For ordinary
+3-SAT see Koch~\cite{Koch} and Mizohata~\cite{Mizohata}. Neither theorem
+decides a class equality.
+
+\clearpage
+\section{Scope and strategy}
+\intro{The restricted class $\cl$.}
+Variables are numbered $1,\ldots,N$ with $N$ positive and odd.
+Every clause has three distinct variables. Signed clauses are distinct
+up to ordering. Each variable occurs with both signs and in three to
+seven clauses. The bipartite graph joining clauses to their variables is
+connected and stays connected on deleting any one variable and its incident
+edges, retaining all clause vertices. These are ordinary \SAT{} formulas.
+No decoding convention changes their witness length.
+
+\intro{Length convention.}
+Sheldon and Young~\cite[Sec.~1.1]{SY} supply a formula and length $j$.
+We treat both the formula alone (beginning with unary $N$) and a unary
+$j$ followed by the formula. Each delimited leading length requires that
+many output bits, even on mismatches. Accuracy is required only at
+$j=N$ on the promise. Insert the length for queries or check it and
+return zeros on mismatches. These conversions cost polynomial time.
+
+\intro{Two distinctions.}
+At $N=81$ exact half allows 40 errors. For $\alpha=1/4$ the bound is
+$\lfloor40.5+3\rfloor=43$, so 38 matches suffice. Hardness at this larger
+radius implies hardness at exact half. Allowing a list of two words
+would change the answer completely. For each $y$, the distances from $y$
+to $z$ and to its complement sum to $N$, so one always succeeds at half.
+
+\intro{Prior work.}
+Sheldon and Young~\cite[pp.~686, 696, 700]{SY} measure the natural
+\SAT{} witness by its variable values. Their Theorem~4.2 gives hardness at
+$N/2-N^\varepsilon$ for fixed positive $\varepsilon$, including a randomized
+version with inverse-polynomial advantage. Section~6 asks about half
+for deterministic and high-probability algorithms. Our randomized statement
+uses fixed advantage. Corollary~\ref{cor:hp} relates it to high probability. For the variant MC1in3SAT, see the related
+duplication argument of Fleming et al.~\cite[Cor.~2]{FKN}.
+
+Our starting point is the reindexing in Sheldon and Young's universal
+verifier reduction~\cite[Theorem~2.2 and Fig.~1]{SY}. There the computation
+that reinterprets a candidate runs inside a verifier. Here its wires become
+variables on which an answer may earn arbitrary agreement. Even a correct
+equisatisfiable translation could therefore destroy the distance argument.
+
+\intro{Organization.}
+We number candidates by rank. Each answer eliminates a repeated pattern
+of ranks. The next query evaluates a stored description of all earlier
+deletions (Section~\ref{sec:ranks}). Much of its potentially large lookup
+circuit has predictable values (Section~\ref{sec:lookup}). We add variables
+that depend jointly on two parts of the current rank. Their contribution
+survives a mixed difference that cancels all single-part contributions
+(Sections~\ref{sec:axes}--\ref{sec:score}). Tensor products give sufficiently
+many large differences while limiting the query length
+(Sections~\ref{sec:matrix}--\ref{sec:finish}).
+Appendix~\ref{app:rand} uses several independent pairs of parts instead.
+
+\intro{Conventions.}
+We use the standard NP-completeness of \SAT{}. Write $[K]=\{0,\ldots,K-1\}$
+and take logarithms to base two unless indicated. All averages over finite
+sets use the uniform distribution. Set a Boolean variable to sign $+1$ for
+true and $-1$ for false. Negation reverses sign.
+
+\clearpage
+\subsection*{Overlap with two December 2026 preprints}
+\intro{Deterministic bounds.}
+For the natural 3-SAT witness, Bennet Luis Koch~\cite[Theorem~1]{Koch}
+states the equivalence to $\PP=\NP$ at radius
+$\lfloor N/2+c\sqrt{N\ln N}\rfloor$ for some absolute $c>0$.
+Eiichi Mizohata~\cite[Theorem~2.1]{Mizohata} gives the hard direction
+with $10^{-2}\sqrt{N\log_2 N}$ extra errors for sufficiently large $N$.
+Both preprints count auxiliary variables and allow clauses on three
+distinct variables. The resulting hardness also holds for the more
+general convention of exactly three literals per clause.
+
+Even the single Walsh block in Section~4 of Koch's preprint suffices
+for this comparison. The $m$ code bits give a label with score at most
+$-\sqrt m$. The other $K=o(\sqrt m)$ positions add at most $K$, so
+$\sqrt m-K>2a\sqrt{m+K}$ eventually for any fixed $0<a<1/2$.
+Since $N^\alpha/\sqrt N\to0$, an approximator at either radius of
+Theorem~\ref{thm:d} eventually meets this Walsh guarantee. For bounded
+arity, checking all $2^N$ assignments costs polynomial time in the formula
+length.
+
+\intro{Randomized bounds.}
+Mizohata's Theorem~2.2 uses radius $\lfloor N/2+c\sqrt N\rfloor$ and
+success at least $\Phi(2c)+\varepsilon\le1$ for all sufficiently large $N$ and
+every uniquely satisfiable formula on $N$ variables, where $\Phi$ is the standard normal
+distribution function. Setting $c=0$ and $\varepsilon=p-1/2$ gives
+the hard direction of Theorem~\ref{thm:r} for ordinary formulas.
+An algorithm for all satisfiable inputs also meets the unique promise.
+Corollary~2.3 there states both half-distance equivalences. Amplifying the
+one-sided tests in its converse gives any fixed $p<1$ in our range.
+The vanishing worst-case gain over a uniform guess in Section~6 there is distinct
+from a fixed advantage.
+
+\intro{Scope of this proof.}
+Koch compresses surviving patterns with three-part lookup tables.
+Mizohata also deletes whole residue classes in the deterministic argument
+and uses parity prediction in the randomized one. Here we bound deviations
+in the stored maps, enforce equality on cycles to control occurrences
+and connectivity, and use repeated queries after isolation.
+The ordinary statements alone give no guarantee that all queries lie
+in $\cl$. Both preprints describe Lean checks of selected steps.
+Appendix~\ref{app:lean} describes verification through the class
+equivalences. Our proofs use neither preprint as a premise. We make no
+claim of priority.
+
+\clearpage
+\section{Deleting ranks without choosing a witness}\label{sec:ranks}
+Let $F$ be a source 3-CNF on $n$ variables of explicit size $s\ge
+\max(2,n,\#\text{clauses})$. Take, for example, the bit length including the
+variable list, increased by two. Handle zero variables, empty clauses and
+empty conjunctions directly by evaluating the empty assignment, rejecting
+an empty clause or accepting an empty conjunction, as appropriate. Initially $K=2^n$ and rank $j\in[K]$ denotes
+its $n$-bit expansion. At any stage an injection $\pi:[K]\to[2^n]$ maps
+current ranks back to initial assignments. Call $j$ good if $F(\pi(j))=1$.
+
+Fix $T=2^r$ for the entire run. While $K\ge2T$ we ask for one word on a
+formula whose solutions correspond bijectively to the good ranks. A rank
+has residue its low $r$ bits. Write $K=qT+t$, $0\le t<T$. We delete a set
+of at most $T/2$ residues from every full period, leaving the tail untouched.
+For $b$ retained residues let $g(0)<\cdots<g(b-1)$ list them. Set
+\begin{equation}\label{eq:map}
+ K'=qb+t,\qquad
+ \phi(j)=
+ \begin{cases}
+ T\lfloor j/b\rfloor+g(j\bmod b),&j<qb,\\
+ qT+(j-qb),&qb\le j<K'.
+ \end{cases}
+\end{equation}
+This enumerates the surviving ranks once each in order. Update
+$\pi\gets\pi\circ\phi$ and $K\gets K'$. For example, at $K=19$, $T=8$,
+retain even residues in each full period. The final three ranks survive intact.
+\begin{center}
+{\small\itshape Table 1. Reindexing after deletion of odd residues in full periods.}\par
+{\small\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l|rrrr|rrrr|rrr@{}}
+ &\multicolumn{4}{c|}{First period}&\multicolumn{4}{c|}{Second period}&\multicolumn{3}{c}{Tail}\\
+\hline
+New rank $j$ &0&1&2&3&4&5&6&7&8&9&10\\
+Old rank $\phi(j)$ &0&2&4&6&8&10&12&14&16&17&18
+\end{tabular}}
+\end{center}
+
+\begin{lemma}[Survival]\label{lem:survive}
+Let $K\ge2T$ and $f=(T-b)/T$. If the existence of a good rank implies
+the existence of a retained good rank, then a good rank exists after the
+update if and only if one existed before. Regardless of this hypothesis,
+$K-K'\ge fK/2$.
+\end{lemma}
+\begin{proof}
+Every retained rank has a preimage by~\eqref{eq:map}, and every new
+good rank maps to an old good rank. Also
+$K-K'=q(T-b)=f(K-t)\ge fK/2$ since $t<T\le K/2$.
+\end{proof}
+
+For the deterministic algorithm the premise follows if some good rank
+explains the answer and no such rank is deleted. A deleted rank might
+represent a solution of $F$. It only has to be incapable of explaining
+this answer. The good rank used in the induction may change at every call.
+Once $K<2T$, evaluate $F(\pi(j))$ directly for all remaining ranks. Accept
+only after a successful evaluation. This also protects against arbitrary
+answers on unsatisfiable queries.
+
+After $H$ deletions store the $H$ maps as $(qb,qT,b,g)$ with $g$ padded
+by zeros to length $T$. Rebuild the query from this list, applying the
+maps newest first. No previous query formula or approximator computation
+is copied. We next describe the exact size and distance costs of this step.
+
+
+\clearpage
+\section{Encoding the history}\label{sec:lookup}
+\subsection{Logical records and ordinary computation}
+We first use logical labels and triples of literals interpreted as clauses.
+A label can repeat within a triple, but every triple uses at least two
+labels. Section~\ref{sec:axes} converts these records to actual clauses.
+A binary Boolean gate with fresh output uses four triples, one forbidding
+each inconsistent row of its truth table. Signed or repeated inputs are
+allowed, since inconsistent input patterns then give vacuous conditions.
+For $Y=\Maj(X_1,X_2,X_3)$ use both
+$(\neg X_i,\neg X_j,Y)$ and $(X_i,X_j,\neg Y)$ for each positional
+pair $i<j$. The agreeing pair forces the output.
+
+The low bit of the current rank has sign $R$, the \emph{anchor}.
+A nonanchor literal $L$ is forced true by $(L,L,R),(L,L,\neg R)$.
+Use two such fixed labels for ordinary constants.
+On $W=n+2$ bits compare the zero-extended rank with $K$ and require it to be
+smaller. Evaluate \eqref{eq:map} for each old map and finally test $F$ on
+the low $n$ bits, forcing the result true. Form clause disjunctions and the
+final conjunction by binary gates with fresh outputs, using constants as
+needed. The circuit uses only the source, rank and stored maps.
+
+For every query $2T\le K\le2^n$, so $r<n$. All map parameters and
+$K$ fit in $W$ bits, including $K=2^n$. Evaluate both branches of each
+map, including the table even on the tail. Selected results fit since
+valid ranks map into the preceding range. Unselected branches may wrap
+modulo $2^W$. Section~\ref{sec:inventory} counts the arithmetic gates.
+The table itself needs different accounting because its size depends on
+$T$, which can be much larger than the source length.
+
+\subsection{Relative signs}
+In the large tables $R$ means true and $-R$ means false. A sign $X$ thus represents $RX$ in ordinary coordinates.
+Negation still reverses the sign. The gates
+\[
+ \Maj(X,Y,R),\qquad \Maj(X,Y,-R)
+\]
+are respectively relative OR and AND, since multiplying all three inputs
+by $R$ multiplies their majority by $R$. An absolute bit of sign $x$
+is linked to a relative label by the relation $X=Rx$, ordinary XNOR.
+The four forbidden rows work also when all labels already exist and
+the relation is used to constrain an input. In particular $R$ is free to take either
+sign before testing the rank and the formula. It is a bit of the rank,
+so it does not introduce a second choice of lift.
+
+\intro{Lifts.}
+A lift assigns values to every variable in the constructed formula,
+starting from the bits of one good rank. The gates fix the ordinary
+values, the following lookup fixes the table values, and the remaining
+score and equality records will fix all other variables.
+
+\clearpage
+\subsection{Explicit circuit and count of ordinary positions}\label{sec:inventory}
+Fix a query. Set $S=s+2$, $W=n+2$ and let $m_F$ be the source clause
+count. Use least significant bit first for arrays. Count each binary
+truth-table gate once. Wires, negating a literal and taking a slice use
+no records. Emit every indicated gate even when an input is constant.
+
+\intro{Word operations.}
+At each bit use $t=x\mathbin{\mathrm{xor}}y$, output
+$t\mathbin{\mathrm{xor}}c$ and pass carry
+$(x\land y)\lor(t\land c)$. These five gates satisfy the full-adder
+identity since $x+y+c$ equals the output bit plus twice the carry out.
+Start with zero carry for addition. Complement $y$ and start with one
+for subtraction. Then the final carry tests $x_{\rm word}\ge y_{\rm word}$
+by adding $2^W-y_{\rm word}$. Selection uses
+$(c\land x)\lor(\neg c\land y)$, three gates per bit.
+
+\intro{One stored map.}
+Initialize remainder zero. For each incoming bit from most to least
+significant form $u=2\,\mathrm{rem}+\mathrm{bit}$ by wiring. Subtract
+$b$, emit the final carry as quotient bit, and select $u-b$ on carry or
+$u$ otherwise. If the processed prefix is $bQ+\mathrm{rem}$ with
+$0\le\mathrm{rem}<b$, the new quotient is twice $Q$ plus that carry.
+The new remainder is again in $[b]$ since $u<2b\le2T$. This proves
+division in $W(5W+3W)$ gates. Read $g$ once at the low $r$ remainder
+bits. Compute $j-qb$ and add $qT$ using two word operations. Select
+this tail expression on the first subtraction's carry, and otherwise
+the low $W$ bits of the quotient concatenated with the table result.
+This adds $13W$ gates. The selected value fits by~\eqref{eq:map}.
+
+\intro{Inventory.}
+The rank comparison costs $5W$. Pad short nonempty source clauses
+by repeating a literal. Start one accumulator at true. For each clause,
+use two ORs, then AND the result into the accumulator. This gives
+\[
+ G_*=5W+3m_F+H(8W^2+13W)\quad\text{binary gates}.
+\]
+Ordinary labels are the $n-1$ nonanchor rank bits, two fixed constants,
+$G_*$ outputs and $Hr$ absolute table results. After duplication each gate
+costs at most 24 ordinary positions. The four pins cost 32 together.
+Each of the $2Hr$ table interfaces and $r-1$ raw address conversions
+uses one ordinary slot in each of four triples, hence eight copies.
+The incidence records of Section~\ref{sec:axes} add four per ordinary
+label. There are no ordinary spares. Thus the physical count is at most
+\[
+ U=28G_*+32+20Hr+8(r-1)+4(n+1)\le876(H+1)S^2.
+\]
+Indeed $G_*\le29(H+1)S^2$ term by term, using $W,m_F,r,n+1\le S$.
+Repeated uses of an input are charged at each gate.
+
+\clearpage
+\subsection{One table with few deviations}
+We need $r$ address and $r$ data bits for a table of length $T$. The
+following bound concerns the number of \emph{occurrences}, since each
+occurrence will get its own scored variable.
+\begin{lemma}\label{lem:table}
+The lookup uses $O(Tr)$ triples. For each address it has exactly one
+extension and returns the specified data. At most $r+1+2r^2$ tree labels
+differ from $-R$. Each tree label occurs in at most $16+8r$ positions
+before duplication, including the two extra positions for incidence
+introduced in Section~\ref{sec:axes}.
+\end{lemma}
+\begin{proof}
+Use a full binary selection tree of depth $r$ on the indices in $[T]$.
+Make its root $U$ equal to $R$ by
+$(\neg U,R,R),(U,\neg R,\neg R)$. At each fork make the parent the
+relative OR of the children $X,Y$, and include
+\[
+ (\neg X,\neg Y,\neg R),\qquad (X,Y,R).
+\]
+For $R=+1$ the first forbids two active children, and for $R=-1$
+the second does. Thus exactly the labels of one root-to-leaf path are
+active, meaning equal to $R$.
+
+For each of the $2r$ digit columns of the pairs $(i,g(i))$ construct
+a separate relative OR tree on the same leaf indices. Use the selection
+leaf itself for a one in that column and the literal $-R$ for a zero.
+Use fresh internal labels, including in constant subtrees. At the root
+link the relative result by XNOR to the corresponding absolute bit.
+The first $r$ roots enforce the address computed by division. The other
+$r$ determine the absolute output bits.
+
+Only the leaf with that address can be selected, and selecting it fixes
+the path, every inactive subtree, all digit trees and all output bits.
+Repeated data, including entire zero columns, create no ambiguity.
+Each digit tree has at most $r$ active internal labels. Counting the
+selection path gives the asserted bound.
+
+A selection label has at most six defining positions, at most six as a
+child (four in a majority and two exclusions), at most two for the
+root equality and two for incidence. In addition it can occur four times
+per digit tree as a leaf. A digit-tree internal label has six defining
+positions, at most four at its parent or interface and two for incidence.
+Each of the $2r+1$ trees has $O(T)$ records.
+\end{proof}
+
+\intro{Why use a relative constant?}
+A zero leaf may occur many times. Using the anchor literal makes all
+these positions predictable from one rank bit. In particular we never
+feed a high-fanout ordinary constant into these trees. The data table
+can depend arbitrarily on answers received so far.
+
+\intro{Example.}
+For the preceding table of even residues, $g(2)=4$. With $r=3$ the selected
+index is $010$ and the data are $100$. Only the two digit trees for
+the set bits have active internal nodes, three each. Including the
+selection path gives ten active labels out of $15+6\cdot7=57$.
+
+\clearpage
+\section{Adding the score variables}\label{sec:axes}
+\subsection{Two independent addresses}
+Partition the next $2\rho$ rank bits after $R$ into two $\rho$-bit addresses
+$u,v$, so $r=1+2\rho$. We later allow several disjoint pairs with one shared
+anchor. For prescribed sign vectors $a(u),b(v)\in\{-1,1\}^d$ compute
+$R a_i(u)$ and $R b_j(v)$ separately. Convert each raw bit once by XNOR
+with $R$. The raw address bits are ordinary inputs. Only the converted
+labels feed the tables. Each converted label and each subsequent helper
+on either side is $R$ times a function of that side's address.
+
+For a finite sign table form an indicator $I$ per row by relative AND
+of the matching bit literals. For each entry let $L$ be its column output
+literal, positive for $+1$ and negative for $-1$. Use
+\[
+ (\neg I,\neg R,L),\qquad (I,R,\neg L).
+\]
+An active row forces $L=R$. An inactive row imposes no condition. Every output is fixed by one row. For tensor products we also
+need the product $Rxy$ from $X=Rx$, $Y=Ry$. Use
+\[
+ \Maj\big(\Maj(X,Y,-R),\ \Maj(X,-Y,R),\ \Maj(-X,Y,R)\big)=XYR.
+\]
+The three inner outputs are positive for three positive inputs $X,Y,R$.
+With only $R$ negative just one is positive. Permuting the inputs
+permutes the helpers, and negating all three negates the result.
+
+For each pair $(i,j)$ make a fresh terminal with no further gate uses,
+\begin{equation}\label{eq:term}
+ Y_{ij}=\Maj(Ra_i(u),Rb_j(v),R)
+       =\tfrac R2(1+a_i(u)+b_j(v)-a_i(u)b_j(v)).
+\end{equation}
+This is the only gate mixing the two sides in this part of the construction.
+
+\subsection{Physical variables}
+Add $(X,\neg X,R)$ for each nonanchor, nonterminal label $X$.
+Let $J$ count all triples so far. Duplicate each triple and give each
+position of both copies its own variable, keeping its polarity. For each
+logical label make one cycle of all its variables. Append a spare variable
+to each terminal cycle and, if necessary for odd total size, one to the
+anchor cycle. For each cycle $y_0,\ldots,y_{l-1}$ add, modulo $l$,
+\begin{equation}\label{eq:cycle}
+ (\neg y_i,y_{i+1},y_{i+2}),\qquad
+ (\neg y_i,y_{i+1},\neg y_{i+2})\qquad(i\in[l]).
+\end{equation}
+These impose $y_i\Rightarrow y_{i+1}$ around the cycle, forcing equality.
+For $M$ terminals choose $\sigma\in\{0,1\}$ so $N=6J+M+\sigma$ is odd.
+There are $2J+2N$ clauses.
+
+\clearpage
+\section{Counting the full Hamming score}\label{sec:score}
+\begin{lemma}\label{lem:class}
+The query belongs to $\cl$. Its satisfying assignments are in bijection
+with the good ranks. Each terminal has exactly thirteen physical variables.
+\end{lemma}
+\begin{proof}
+Every cycle has length at least four, by the added incidence triples,
+the many uses of the anchor and the six defining occurrences per terminal.
+The latter give twelve positions and one spare. The triples in
+\eqref{eq:cycle} have distinct supports for different starts on a cycle:
+the start alone has its predecessor outside the triple. The two signs
+distinguish a common start. External records cross cycles and have disjoint
+physical supports. Each variable occurs six times internally with both
+signs and at most once externally.
+
+After removal of one variable the remaining consecutive neighbors in
+each cycle still share clause vertices and form a connected path or
+cycle. If $y_k$ is deleted, the clause starting at $k-1$ also joins
+$y_{k-1}$ to $y_{k+1}$. Every internal clause retains at least two neighbors. Every pair
+of duplicated external records retains an intact copy. These copies
+join each nonterminal cycle to the anchor by incidence, and each terminal
+to it by its majority records. Damaged clauses also retain neighbors.
+This proves both connectivity claims. Equality on cycles and the unique
+gate and lookup extensions now give the bijection.
+\end{proof}
+
+Fix an arbitrary answer $z$. Sum its signs separately on each label cycle,
+calling the sums weights. The exact score of a lift $y$ equals the sum of
+the label signs times these weights, namely $N-2d_H(z,y)$. Each terminal
+weight $w_{ij}$ is odd with $1\le|w_{ij}|\le13$. Omit ordinary labels
+other than the anchor, and set every tree sign to $-R$. By \eqref{eq:term}
+the resulting score is
+\begin{equation}\label{eq:score}
+ R\Lambda(u,v),\qquad
+ \Lambda(u,v)=C_0+P(u)+Q(v)-\tfrac12 a(u)^{\mathsf T}w b(v).
+\end{equation}
+All terms are computable from the answer and residue. Polarity in a clause never flips the weight of a variable. For instance a nonterminal helper $R f(u)$ of weight $w_X$ adds
+$w_X f(u)$ to $P$. Terminal constants contribute $\tfrac12\sum w_{ij}$
+to $C_0$. The anchor contributes its weight and each lookup tree label
+contributes the negative of its weight. Thus all spares are included. With several pairs
+we sum the variable parts over pairs and combine the constants.
+
+\begin{lemma}\label{lem:error}
+Whenever $K\ge2T$, for every lift $N-2d_H(z,y)=R\Lambda+E$ with
+$|E|\le1260(H+1)(s+2)^3$, also for several address pairs.
+\end{lemma}
+\begin{proof}
+Use $U$ from Section~\ref{sec:inventory}. For $B$ pairs there are
+$2B\rho=r-1$ conversions. In either construction $r<n$ at every query.
+A deviating tree sign changes its contribution by at most twice the
+cycle length. Lemma~\ref{lem:table} bounds the cost per table by
+$4(16+8r)(r+1+2r^2)\le384(s+2)^3$. Add over $H$ tables and use $s+2\ge1$.
+\end{proof}
+
+\clearpage
+\section{A fixed sign matrix and its products}\label{sec:matrix}
+Write $\epsilon=1/2-\alpha$. Fix an integer $L>1000/\epsilon$ and
+$\eta=1/L$. Choose a sufficiently large power of two $\ell$ with
+$\log_2\ell$ divisible by $L$ and $\ell^\eta\ge 2^{20}$. Take $q_0$ the
+least power of two at least $512\ell\lceil\log_2(5000\ell)\rceil$ and
+$m=2q_0$. Require $m\le\ell^{1+\eta}$, possible since
+$\log\ell=o(\ell^\eta)$. These integers are fixed independently of $F$.
+
+\begin{lemma}\label{lem:matrix}
+There exists an $m\times\ell$ sign matrix $A$ with each column of mean
+zero such that a uniform row $A_*$ satisfies, for all real $x$,
+\begin{equation}\label{eq:row}
+ c\|x\|_2\le \E|\langle A_*,x\rangle|
+ \le (\E\langle A_*,x\rangle^2)^{1/2}\le C\|x\|_2,
+ \qquad c=1/100,\quad C=10.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sample $q_0$ independent rows of independent fair signs and append their
+negatives. For a fixed unit $x$, the inner product $X$ with a random sign
+row has $\E X^2=1$ and $\E X^4=3-2\sum x_i^4\le3$ by expansion.
+The event $|X|\ge1/2$ contributes at least $3/4$ to $\E X^2$, so has
+probability at least $3/16$ by Cauchy--Schwarz. If $B$ counts hits in the
+independent half, then
+\[
+ \prob(B<q_0/16)\le e^{q_0/16}\E e^{-B}
+ \le \exp\big(q_0[1/16-(3/16)(1-e^{-1})]\big)\le e^{-q_0/32}.
+\]
+Also $\E e^{tX}=\prod_i\cosh(tx_i)\le e^{t^2/2}$ by the series for
+$\cosh$. Applying Markov's inequality to both signs with $t=z\ge0$ gives
+$\prob(|X|\ge z)\le2e^{-z^2/2}$. Thus
+$\E e^{X^2/4}\le1+\int_1^\infty 2u^{-2}\,du=3$. The independent rows'
+mean square exceeds $16$ with probability at most $(3e^{-4})^{q_0}$.
+
+Normalize all nonzero integer vectors in $[-1000\ell,1000\ell]^\ell$.
+Rounding $1000\ell x$ coordinatewise then normalizing approximates any
+unit $x$ within $1/(1000\sqrt\ell)$, since normalization at most doubles
+the rescaled rounding error. The union bound over at most $(5000\ell)^\ell$
+directions is below one, by the choice of $q_0$. On these directions a
+successful matrix has mean absolute value at least $1/32$ and root mean
+square at most four. Appending the negatives leaves both norms unchanged
+and centers every column. Each row has length $\sqrt\ell$, so extending
+to any unit vector costs at most $1/1000$ in either norm.
+\end{proof}
+
+The fixed matrix can be found by finite enumeration. For each integer
+direction $v$ test a hit by $4\langle A_*,v\rangle^2\ge\|v\|_2^2$ and
+test the sum of squares against $16q_0\|v\|_2^2$ on the first half.
+Existence already permits fixing one such finite matrix in the machine.
+The row-count condition $m\le\ell^{1+\eta}$ must hold in addition to
+the lower bound on $\ell^\eta$. No advice depends on the input length.
+
+\clearpage
+\subsection{Controlling norms relative to the coefficients}
+The tensor argument is related to Indyk and Szarek~\cite[Proposition~1]{IS}
+on the ratio of output norms. We need estimates relative to the original
+coefficient norm and must track the loss at every factor.
+
+\begin{lemma}\label{lem:product}
+For a uniform row of $A^{\otimes j}$, inequality~\eqref{eq:row} holds
+with constants $c^j,C^j$ and coefficient dimension $\ell^j$.
+\end{lemma}
+\begin{proof}
+Each row is the tensor product of $j$ independent uniform rows, counting
+multiplicity. Slice the coefficients by the first column index into
+vectors $x_i$. Contract each $x_i$ with the last $j-1$ rows to get $z_i$.
+Conditional on those rows, the mean absolute inner product is at least
+$c\|z\|_2$ and the second moment at most $C^2\sum_i z_i^2$. By the
+triangle inequality on the vector of absolute values and induction,
+\[
+ \E\|z\|_2\ge\|(\E|z_i|)_i\|_2\ge c^{j-1}\|x\|_2,\qquad
+ \sum_i\E z_i^2\le C^{2(j-1)}\|x\|_2^2.
+\]
+This gives both claims with Lemma~\ref{lem:matrix} as the base case.
+\end{proof}
+
+The absolute first moment matters. For example, a square sign matrix with
+orthogonal rows tested against one normalized row has root mean square
+one but mean absolute value only $1/\sqrt{\ell}$.
+
+\subsection{Choosing the two addresses}
+Set $k=\log_2 m$ and choose the least positive $h$ with $D=(\ell^\eta)^h
+\ge s$. Set
+\begin{equation}\label{eq:scale}
+ d=\ell^h=D^L,\qquad \rho=hk,\qquad r=1+2\rho,\qquad
+ T=2m^{2h}\le 2d^2D^2 .
+\end{equation}
+Here $s\le D\le\ell^\eta s$. Split each $\rho$-bit address into $h$ indices
+of $k$ bits. Take $a(u)$ and $b(v)$ to be the rows they index in
+$A^{\otimes h}$. Each column is centered. To compute the relative signs,
+use one fixed table per factor followed by $h-1$ relative products for
+each of the $d$ column tuples. This costs $O_\ell(h+dh)$ records per
+side, including the helpers. It avoids a full table on the product address.
+
+Write $B(u,v)=a(u)^{\mathsf T}w b(v)$ and
+$F_w=(\sum_{ij}w_{ij}^2)^{1/2}\ge d$. For independent uniform addresses,
+Lemma~\ref{lem:product} with $j=2h$, $c\ge\ell^{-\eta}$ and
+$C\le\ell^\eta$ yields
+\begin{equation}\label{eq:bilinear}
+ \E|B|\ge D^{-2} F_w,\qquad
+ (\E B^2)^{1/2}\le D^2 F_w .
+\end{equation}
+No independence of the entries of one row is assumed.
+
+\clearpage
+\section{The deterministic reduction}\label{sec:finish}
+\subsection{Counting residues after seeing the answer}
+Fix the query and its entire answer, including every weight. Draw $u,u',v,v'$
+independently and uniformly for the following count. This is a count of
+formal addresses in a complete period. Good ranks may be concentrated
+arbitrarily. Form the mixed difference
+\[
+ Z=\Lambda(u,v)-\Lambda(u',v)-\Lambda(u,v')+\Lambda(u',v').
+\]
+In \eqref{eq:score} all constant and single-address terms vanish. The
+remaining expression is
+$-\tfrac12(a(u)-a(u'))^{\mathsf T} w (b(v)-b(v'))$.
+Column centering gives $\E[Z\mid u,v]=-B(u,v)/2$.
+By conditional Jensen, \eqref{eq:bilinear} and the triangle inequality,
+\[
+ \E|Z|\ge F_w/(2D^2),\qquad
+ (\E Z^2)^{1/2}\le2D^2F_w .
+\]
+At least $F_w/(4D^2)$ of the first moment comes from
+$|Z|\ge F_w/(4D^2)$. Cauchy--Schwarz gives probability at least
+$1/(64D^8)$ for this event. One of the four corners must then have
+$|\Lambda|\ge d/(16D^2)$. The corners have identical marginals,
+so the fraction of such address pairs is at least $1/(256D^8)$.
+
+For each such pair, one of the two equally frequent anchor signs makes
+the score negative. Delete precisely the residues satisfying
+\begin{equation}\label{eq:delete}
+ R\Lambda<-d/(32D^2).
+\end{equation}
+The deleted fraction is at least $1/(512D^8)\ge D^{-10}$ and at most
+$1/2$. Enumeration of all $T$ residues and integer comparisons suffice.
+
+\subsection{Size, history and strict slack}
+Impose a cap of $2nD^{10}$ calls. Every word gives the same lower bound
+on shrinkage, irrespective of satisfiability. The count in Lemma~\ref{lem:survive} therefore bounds the remaining size after that many steps, if
+performed, by
+\[
+ 2^n(1-1/(2D^{10}))^{2nD^{10}}\le 2^n e^{-n}<1 .
+\]
+The loop must stop earlier, since at least half of each full period survives.
+We may use $H\le 2D^{11}$ in the error and size estimates without assuming
+that any oracle answer was correct.
+
+Ordinary gates and incidence, the $H$ lookup circuits, the two sides and
+the terminals, with all physical copies, respectively give
+\begin{align}
+ N&=O\big((H+1)(s+2)^2+HTr+h+dh+d^2\big)
+     =O(d^2D^{14}),\label{eq:size}\\
+ |E|&=O\big((H+1)(s+2)^3\big)=O(D^{14}).\notag
+\end{align}
+Here $r<n\le s\le D$ at a query and $h\le D$. Constants can depend on
+the chosen fixed matrix.
+
+\clearpage
+\subsection{Proof of Theorem~\ref{thm:d}}
+Since $d=D^L$ and $\alpha=1/2-\epsilon$, \eqref{eq:size} gives
+\[
+ N^\alpha=O(d^{1-2\epsilon}D^{14\alpha})
+          =O(dD^{7-2\epsilon L})=o(d/D^2).
+\]
+Also $D^{14}=o(d/D^2)$. Consequently, above a fixed source size,
+\begin{equation}\label{eq:slack}
+ |E|+2N^\alpha < d/(32D^2).
+\end{equation}
+If a rank marked by \eqref{eq:delete} has a lift, its score satisfies
+\[
+ N-2d_H(z,y)=R\Lambda+E<-2N^\alpha.
+\]
+It cannot be a lift within the promised radius. Indeed for integral
+distance the condition $d_H(z,y)\le\lfloor N/2+N^\alpha\rfloor$ is
+equivalent to $N-2d_H(z,y)\ge-2N^\alpha$. The strict inequality
+protects equality at the boundary.
+
+For smaller sources decide by exhaustive search. Only fixed integers are
+needed in the machine. For example choose $L$ as above and bound
+$\alpha$ from above by $1/2-1000/L$ in the slack estimate. A finite cutoff
+then exists using only this rational exponent and the fixed construction.
+The deletion rule never evaluates $\alpha$. If $K<2T$ initially the
+same terminal enumeration as in Section~\ref{sec:ranks} applies.
+
+Suppose the proposed approximator exists, even just for $\cl$.
+Lemmas~\ref{lem:class} and~\ref{lem:survive} now give a decision algorithm
+for \SAT{}. A polynomial clock and a fixed default word for malformed
+answers or timeouts protect all off-promise calls. A polynomial bound on
+promised runs suffices by truncation. Only actual verified assignments
+cause acceptance.
+
+All costs are polynomial in $s$ for the fixed exponent. In particular
+$D=O(s)$, $d=D^L$, and $T$ and the number of calls are polynomial.
+Map parameters and ranks fit in $n+2$ bits, and each table has $Tr$
+bits. Rebuilding the query takes polynomial time by the explicit record
+counts. A binary index takes $O(\log N)$ bits and a unary one $O(N)$.
+Either encoding is polynomial. One may evaluate the
+predicted score separately on every residue by summing at most $N$ signs
+and test \eqref{eq:delete} after clearing denominators. Enumerating fewer
+than $2T$ final ranks, applying the stored maps and checking $F$ also
+takes polynomial time. This proves $\PP=\NP$ by NP-completeness.
+
+Conversely, if $\PP=\NP$, decide for each successive bit whether setting
+it to zero permits a satisfying extension of the prefix. Set it to one if
+necessary. This returns an exact solution whenever one exists. The same
+algorithm works for either radius. An exact-half approximator would also
+meet the larger radius, completing both equivalences.
+\hfill$\square$
+
+\intro{Scope of the estimate.}
+The factor $D^{-2\epsilon L}$ is essential to this proof. At $\alpha=1/2$
+the bound on the allowed deficit no longer gives \eqref{eq:slack}.
+The constants and degrees here are for a complexity implication only.
+
+\clearpage
+\appendix
+\section{Exact half with random coins}\label{app:rand}
+This appendix proves Theorem~\ref{thm:r} independently of the tensor
+estimates. Choose a fixed rational $\delta>0$ with $1/2+\delta\le p$.
+On an odd number of variables a random word succeeds against one fixed
+solution with probability exactly $1/2$, by complementation. We use the
+constant advantage to distinguish the true rank by its low frequency of
+rejection, without recognizing successful calls.
+
+\subsection{Making almost half of all residues rejectable}
+Use $B$ disjoint pairs of addresses with one common anchor, for a
+constant $B$ to be chosen. Set $d=(s+2)^8$, let
+$\rho=\lceil\log_2(2(d+1)^3)\rceil$ and take $r=1+2B\rho$.
+The $2B\rho$ address bits after $R$ range freely over a full period.
+Each address is in $\F_2^\rho$. Since $2^\rho<4(d+1)^3$, the period
+$T=2^r$ is polynomial for fixed $B$.
+Use the construction of Sections~\ref{sec:ranks}--\ref{sec:score} with
+one set of $d^2$ terminals per pair. Each side can now use a full
+$2^\rho$-row sign table, of polynomial size.
+
+Choose $d$ binary vectors in $\F_2^\rho$ greedily, excluding at each
+step all sums of at most three distinct earlier vectors, including the
+empty sum. Fewer than $2^\rho$ vectors are excluded. No nonempty set
+of at most four chosen vectors sums to zero. Consequently the signs
+$(-1)^{\langle u,\xi_i\rangle}$ indexed by these vectors are unbiased
+and four-wise independent for a uniform address $u$, by the rank of
+the corresponding linear map. Use these for both sides with separate
+addresses.
+
+\begin{lemma}\label{lem:mass}
+For sufficiently large fixed $B=B(\delta)$ and every answer word,
+the fraction of residues with $R\Lambda<-d/10$ is at least
+$1/2-\delta/4$.
+\end{lemma}
+\begin{proof}
+Fix the answer before drawing any addresses. We count over a complete
+period, regardless of which ranks are good. Write
+$\Lambda=C_0+\sum_{i=1}^B L_i(u_i,v_i)$,
+where $L_i$ has the three variable terms of \eqref{eq:score}. Consider
+one block, dropping its subscript. Its weight matrix $w$ satisfies
+$F_w=(\sum_{ij}w_{ij}^2)^{1/2}\ge d$ by oddness. Its mixed difference is
+$Z=-X^{\mathsf T}wY/2$, with $X=a(u)-a(u')$ and $Y=b(v)-b(v')$ for
+four independent addresses. Coordinates on each side are symmetric,
+four-wise independent, with second moment 2 and fourth moment 8.
+Hence for any coefficients $t$,
+\[
+ \E(t^{\mathsf T}X)^2=2\|t\|_2^2,\qquad
+ \E(t^{\mathsf T}X)^4=8\sum_j t_j^4+
+ 24\sum_{j<k}t_j^2t_k^2\le12\|t\|_2^4.
+\]
+Conditioning on $Y$ gives $\E Z^2=F_w^2$ and
+$\E Z^4\le(12/16)\E\|wY\|_2^4\le9F_w^4$.
+Indeed, for each pair of rows the expectation of the product of their
+squared inner products with $Y$ is at most twelve times the product of
+their squared norms by Cauchy--Schwarz.
+
+\clearpage
+Since $F_w\ge d$, the event $|Z|\ge d/2$ contributes at least
+$3F_w^2/4$ to the second moment. Its probability is at least $1/16$
+by the fourth-moment bound. But $Z$ is the difference of two copies
+of $L(u,v)-L(u',v)$ sharing $u,u'$. A union bound gives
+\[
+ \prob\big(|L(u,v)-L(u',v)|\ge d/4\big)\ge 1/32 .
+\]
+
+For each block draw $v,u,u'$ independently and then choose fairly
+between $u$ and $u'$. This gives the required uniform product distribution.
+Before these choices the number $J_*$ of pairs with gap at least $d/4$
+has expectation at least $B/32$ and variance at most $B/4$ by independence.
+Thus $\prob(J_*<B/64)\le1024/B$ by Chebyshev.
+
+Condition on the drawn pairs and on the choices outside these $J_*$
+pairs. Index the remaining fair choices by the subset taking the larger
+value. Strict inclusion increases the sum by at least $d/4$. Those subsets
+giving $|\Lambda|\le d/10$ form an antichain, since the interval has
+length $d/5$. For $j=J_*$ a random permutation chain meets the antichain
+at most once and contains any fixed $i$-set with probability
+$1/\binom ji$. Hence the fraction is at most
+$2^{-j}\binom j{\lfloor j/2\rfloor}$. For $j=2k$ this is
+$\prod_{t=1}^k(1-1/(2t))\le(k+1)^{-1/2}$ by taking logarithms.
+For $j=2k+1$ it is no larger.
+
+Thus $\prob(|\Lambda|\le d/10)\le1024/B+\sqrt{128/B}\le\delta/2$
+for example with $B=\lceil2048/\delta^2\rceil$, since $\delta<1/2$.
+For each remaining choice of the
+addresses exactly one anchor sign gives $R\Lambda<-d/10$.
+\end{proof}
+
+\subsection{Repeating calls on one unchanged formula}
+Assume now that $F$ has exactly one solution. Cap the number of stages
+at $A_0=\lceil 8n/\delta\rceil$. Lemma~\ref{lem:error} gives
+$|E|=O_\delta((s+2)^4)<d/10$ for sufficiently large $s$. Use exhaustive
+search below a fixed cutoff. As long as the true rank remains, the query
+has exactly one solution by Lemma~\ref{lem:class}. A successful call
+has nonnegative score there, so cannot mark its residue by
+$R\Lambda<-d/10$.
+
+At a stage make $M_0=\lceil16 A_0/\delta^2\rceil$ independent calls on
+the identical query with fresh coins. Apply the polynomial clock on every
+call, even off promise. Replace malformed or missing outputs by $0^N$.
+This preserves every success and gives a word to which
+Lemma~\ref{lem:mass} applies on every run.
+For each residue compute the fraction of answers
+marking it. Declare it eligible for deletion if this fraction is at least
+$\tau=1/2-\delta/2$. By Lemma~\ref{lem:mass} the mean fraction over
+residues is at least $1/2-\delta/4$. If proportion $e$ is eligible,
+then $\tau+e(1-\tau)\ge1/2-\delta/4$, so $e\ge\delta/4$.
+
+\clearpage
+Delete all eligible residues from full periods, keeping only the first
+$T/2$ eligible residues for deletion if more qualify. The deleted
+proportion of residues is still at least $\delta/4$. Thus the remaining
+rank count shrinks by a factor at most $1-\delta/8$. As before
+$2^n\exp(-A_0\delta/8)<1$, so this cap suffices on every run.
+
+Conditional on any past history retaining the unique solution, its
+residue is marked per call with probability at most $1/2-\delta$.
+The sample mean has variance at most $1/(4M_0)$ and must exceed its
+expectation by at least $\delta/2$ for eligibility. Chebyshev bounds the
+conditional probability by $1/(M_0\delta^2)\le1/(16A_0)$. A union
+bound on the first loss gives recovery probability at least $15/16$.
+Final verification is mandatory even when uniqueness fails. All loops
+and all coin tapes have polynomial bounds for fixed $\delta$.
+
+\subsection{Isolation and the converse}
+We give the isolation argument explicitly, following the principle of
+Valiant and Vazirani~\cite[Theorem~1.1]{VV}. On a source with $l\ge1$
+variables, for each $j=1,\ldots,l+1$ choose a fresh uniform binary
+$j\times l$ matrix $U$ and independent uniform target $b$. Conjoin
+$Ux=b$ over $\F_2$. Use a prefix parity per row starting at a pinned
+zero. At step $i$ copy the previous parity if the entry is zero and XOR
+it with $x_i$ otherwise. Copy uses two implication clauses, XOR four
+forbidden rows, and unit clauses pin the endpoints. This adds $O(l^2)$
+variables and clauses with exactly one extension for each passing
+assignment. Count them in the isolated input's $n,s$.
+
+For $w>0$ source solutions choose in the analysis $j=\lceil\log_2 w\rceil+1$.
+The number $V$ passing has mean $\lambda=w2^{-j}\in[1/4,1/2]$.
+Distinct assignments pass jointly with probability $2^{-2j}$, since
+their nonzero difference must be killed by $U$ and $b$ must match.
+Therefore
+\[
+ \prob(V=1)\ge\E V-\E[V(V-1)]\ge\lambda-\lambda^2\ge1/8 .
+\]
+Run recovery at every $j$, checking each projected candidate against the original
+source. Use fresh coins for recovery after fixing each hash. Sixteen independent repetitions give success at least
+$1-(1-15/128)^{16}>1/2$. False acceptance is impossible. Thus
+$\NP\subseteq\RP$ and equality follows since accepting tapes are witnesses.
+
+Conversely, if $\NP=\RP$, use the prefix procedure with independent
+one-sided tests amplified by repetition to error at most $(1-p)/N$ per
+bit for $N\ge1$ (a fixed rational below $1-p$ suffices in the numerator). A union bound gives an exact solution with probability
+at least $p$. Taking $N+\lceil\log_2 N\rceil$ trials per bit gives failure
+at most $N2^{-N-\lceil\log_2 N\rceil}\le2^{-N}$.\hfill$\square$
+
+\begin{corollary}\label{cor:hp}
+If exact-half success on each promised input is at least a fixed
+$p_0>1/2$ for all $N\ge N_0$, then $\NP=\RP$. In particular this
+applies to one machine with success tending to one uniformly in $N$,
+including on the unique promise. Conversely $\NP=\RP$ gives success
+at least $1-2^{-N}$ on satisfiable instances.
+\end{corollary}
+\begin{proof}
+For $N<N_0$, check all $2^N$ assignments in time polynomial in the
+formula length. Apply Theorem~\ref{thm:r} with any fixed
+$p\in(1/2,\min(p_0,1))$. The reverse implication uses the amplified
+prefix tests above. Thus for each promise, high probability
+(for every integer $d>0$, failure at most $1/d$ on all promised inputs
+of sufficiently large arity) is equivalent to $\RP=\NP$.
+\end{proof}
+
+\clearpage
+\section{Formal statements and verification}\label{app:lean}
+\intro{Correspondence.}
+The companion Lean development proves the two equivalences and
+Corollary~\ref{cor:hp}. In \textsf{StandardTheorems.lean}, open
+\textsf{SatReview.Gen.Hist.VM.Standard}. The declaration
+\textsf{manuscript} takes a Boolean selecting the input convention.
+Its four conjuncts are \textsf{Claims} for width at most three,
+$\cl$, exactly three literals, and triples on distinct variables.
+Within each conjunct the correspondence is as follows.
+\begin{center}
+{\small\itshape Table 2. The statements in each formula domain.}\par
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\hline
+Text & Lean predicate and scope\\\hline
+Theorem~\ref{thm:d} & \textsf{TheoremOne}, half and all eligible exponents\\
+Theorem~\ref{thm:r} & \textsf{TheoremTwo}, ordinary and unique promises\\
+Corollary~\ref{cor:hp} & \textsf{Corollary}, once for each promise\\\hline
+\end{tabular}
+\end{center}
+The projection \textsf{sheldonYoung} selects deterministic half and
+uniform high probability on width at most three. For the latter, the
+machine precedes the error parameter and the cutoff may depend on it.
+Probability is over uniform coin tapes for each input, with the existential
+choice of nearby witness inside the success event.
+
+\intro{Representation.}
+\textsf{Encoding} writes the arity and zero-based variable indices in
+unary. \textsf{Restricted} counts clause occurrences, keeping clause
+vertices after variable deletion. \textsf{StandardInput} and
+\textsf{StandardTargets} specify output length and accuracy separately.
+\textsf{CutsReal} represents positive reals by rounded lower cuts of
+nonnegative rationals. For positive excess $x=(2d_H-N)/2$,
+\textsf{CutsPower} tests $x^b\le N^a$ for every rational $a/b$
+outside the lower cut of $\alpha$. For $N\ge1$ this includes equality
+at the desired bound by monotonicity and right continuity in the
+exponent. At zero arity distance is zero. This analytic interpretation
+is a mathematical identification made here. The proof uses no external
+real-number library or oracle. If $k$ of the $2^t$ coin tapes succeed,
+\textsf{CutsChance} tests $k/2^t\ge p$ by checking that the ratio lies
+outside the strict lower cut of $p$.
+
+\intro{Machine model.}
+\textsf{TapeTMModel} specifies finite control, two doubly infinite
+three-symbol tapes and a polynomial step bound on every bit string.
+\textsf{TapeTMClasses} uses deterministic acceptance, polynomially bounded
+certificates and one-sided randomized acceptance with completeness at
+least half. \textsf{TMCallLanguages} connects these definitions to the
+internal stack machine in both directions. The development includes SAT
+completeness, recovery and the converse searches. Equivalence to other
+textbook machine conventions uses the usual polynomial simulations.
+
+\clearpage
+\intro{Relationship between proofs.}
+The development formalizes a proof of the stated results. Intermediate
+estimates in this text need separate scrutiny. For example, the
+exponential moments and real net in Lemma~\ref{lem:matrix} are a short
+existence argument. The development uses finite arithmetic, including
+bounds on integer moments in \textsf{MatrixMoments}. The record counts
+also refer to different stages of translation. For $n=e+1$,
+\textsf{Start.prefixCount} in \textsf{StartCount.lean} gives $6e+20$ initial records and
+$26e+83$ expanded rows. Section~\ref{sec:inventory} counts binary gates
+and bounds physical positions across the whole history. The former
+counts alone would give no such bound.
+
+\intro{Reproduction.}
+Use the artifact's \textsf{REPRODUCE.md} to check the toolchain and
+input digests. The historical compiler is Lean 4.0.0
+(\textsf{ec941735c80d}, Intel macOS). From the artifact root run
+\begin{center}
+\small\textsf{python3 -uIB verify.py /absolute/path/to/lean}
+\end{center}
+Inspect the exit status, compilation log, rejection of altered proofs
+and \textsf{\#print axioms} reports, especially for both declarations
+above. The historical build checked 1,863 modules, including a separate
+examples module. Lean reported no axiom dependencies for the two
+endpoints. This relies on the system executing the checker, Lean's
+kernel, and fidelity of the definitions to the intended problem.
+Finite tests provide additional checks of interpretation.
+
+\intro{Limits and questions.}
+The bounds involve very large polynomial degrees and constants.
+Can the deterministic construction for $\cl$ accommodate an extra
+$a\sqrt N$ errors for some fixed $a>0$?
+Can the randomized argument use a vanishing advantage? In the latter
+case the block count in Appendix~\ref{app:rand} can grow with $N$, so
+the period bound would no longer ensure polynomial time. Reducing the
+number of fresh calls while preserving the first-loss estimate is a
+separate quantitative question.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\clearpage
+\section*{Contributions and disclosure}
+\intro{Human contribution.}
+Joshua Campbell selected and narrowed the research direction, identifying
+potential intermediate results relevant to understanding $\PP$ versus
+$\NP$. He designed and formalized the iterative research method used
+in this project. He supervised the AI-assisted work from its inception
+through the Lean formalization, reviewed progress, helped revise
+arguments and directed verification. The byline remains provisional.
+Final author review and consent to submission are pending.
+
+\intro{1. Research question.}
+The original half-distance question is due to Sheldon and Young
+\cite[Sec.~6, p.~700]{SY}. Work with OpenAI Codex and GPT-family
+models explored the question and formulated extensions concerning the
+allowed distance, the promise and the success probability.
+
+\intro{2. Conceptual approach.}
+Generative models contributed substantially to developing the proof
+strategy. This included adapting rank elimination to the natural
+assignment representation, accounting for the cost of the history
+inside the query, and separating the deterministic and randomized
+arguments. The historical starting point for reindexing is
+\cite[Theorem~2.2]{SY}.
+
+\intro{3. Central technical contributions.}
+Work with Codex and GPT-family models included developing mathematical
+arguments for the sparse lookup construction, the mixed difference and
+tensor bounds, and the recovery of an isolated solution by repeated
+queries. It also included constructing the Lean definitions and proofs,
+including explicit reductions, complexity bounds and machine simulations.
+The models' role extended to generating ideas and proofs.
+
+\intro{4. Writing and exposition.}
+Generative models prepared and revised the text, examples, mathematical
+explanations and supporting documentation.
+
+\intro{5. Checking.}
+GPT-family models performed internal challenges. Anthropic Claude
+reviewed earlier material and supplied tests and Lean sketches.
+Google Gemini also reviewed earlier material. These readings prompted
+clarifications including the gate inventory and promise conventions.
+The machine-checked conclusions use Lean, independently of model
+judgments about whether an argument is sound.
+
+\intro{6. Other support.}
+AI assistance included literature comparison, implementation of finite
+tests and preparation of reproducibility materials. A successful formal
+check establishes neither priority nor authorship.
+\end{document}
