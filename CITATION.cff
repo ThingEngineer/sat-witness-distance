@@ -3,7 +3,7 @@ message: "Unpublished candidate. The software DOI 10.5281/zenodo.25254400 is res
 type: software
 license: Apache-2.0
 title: "Lean proof and verification materials for Approximating satisfying assignments beyond half"
-version: "1.0.0-rc.1"
+version: "1.0.0-rc.2"
 authors:
   - family-names: Campbell
     given-names: Joshua

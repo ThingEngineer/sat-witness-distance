@@ -1,6 +1,6 @@
 # Approximating satisfying assignments beyond half
 
-**Private release candidate 1.0.0-rc.1 · Draft 4**
+**Private release candidate 1.0.0-rc.2 · 16 December 2026**
 
 Joshua Campbell · Independent Researcher · [ORCID](https://orcid.org/0009-0005-8612-7487)
 
@@ -21,7 +21,7 @@ Both equalities remain open. The results hold even for a restricted family calle
 
 Why does that matter? A solver promised accuracy only on this family can fail on dense queries. Splitting a variable into copies changes the score because those copies count. The construction must meet all the restrictions while controlling agreement on the new bits.
 
-[Comparison with Koch and Mizohata](PRIOR-ART.md) · [Research chronology](PROVENANCE.md)
+[Comparison with Koch, Mizohata and Ren](PRIOR-ART.md) · [Research chronology](PROVENANCE.md)
 
 ## Read or verify
 

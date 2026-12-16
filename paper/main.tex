@@ -1,14 +1,14 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[letterpaper,textwidth=6.27in,textheight=8.86in,headheight=15pt,headsep=17pt,footskip=29pt,top=1.12in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,xcolor}
-\definecolor{ink}{RGB}{23,57,85}
-\definecolor{accent}{RGB}{0,99,104}
+\definecolor{ink}{RGB}{0,0,0}
+\definecolor{accent}{RGB}{0,0,0}
 \usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
 pdftitle={Approximating satisfying assignments beyond half},
 pdfauthor={Joshua Campbell},pdfsubject={Randomized approximation, restricted formulas and formal verification}]{hyperref}
 \makeatletter
-\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}Approximating satisfying assignments beyond half\hfil Draft 4, revised}\vskip5pt{\color{accent}\hrule height .48pt}}}\let\@evenhead\@oddhead
-\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}15 December 2026\hfil Proof artifact (reserved) \href{https://doi.org/10.5281/zenodo.25254400}{10.5281/zenodo.25254400}\hfil\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}Approximating satisfying assignments beyond half\hfil Private review}\vskip5pt{\color{accent}\hrule height .48pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}16 December 2026\hfil Proof artifact (reserved) \href{https://doi.org/10.5281/zenodo.25254400}{10.5281/zenodo.25254400}\hfil\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfil\thepage}}\let\@evenfoot\@oddfoot}
 \def\ps@front{\ps@draft\def\@oddhead{}\let\@evenhead\@oddhead}
 \renewcommand\section{\@startsection{section}{1}{0pt}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.7ex plus -.3ex minus -.2ex}{.6ex plus .15ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
@@ -34,7 +34,7 @@ pdfauthor={Joshua Campbell},pdfsubject={Randomized approximation, restricted for
 \newcommand{\intro}[1]{\par\noindent\textbf{#1}\enspace}
 \begin{document}
 \thispagestyle{front}
-\noindent{\sffamily\small\bfseries\color{accent}COMPUTATIONAL COMPLEXITY\hfill DRAFT 4, REVISED}\par
+\noindent{\sffamily\small\bfseries\color{accent}COMPUTATIONAL COMPLEXITY\hfill PRIVATE REVIEW}\par
 \vspace{5pt}{\color{accent}\hrule height .7pt}\vspace{15pt}
 \noindent{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}Approximating satisfying assignments\\beyond half\par}
 \vspace{7pt}
@@ -48,9 +48,9 @@ within half the variables of some satisfying assignment with probability
 at least a fixed $p\in(1/2,1)$ on each promised input is equivalent in
 polynomial time to $\RP=\NP$, even under a uniqueness promise. At
 $\lfloor N/2+N^\alpha\rfloor$ errors for fixed $0<\alpha<1/2$, the
-deterministic equivalence is to $\PP=\NP$. Preprints by Koch and
-Mizohata give stronger ordinary deterministic bounds. Mizohata also
-covers the ordinary randomized result.
+deterministic equivalence is to $\PP=\NP$. Koch, Mizohata and Ren give
+stronger deterministic bounds for ordinary 3-SAT. Mizohata also
+covers the fixed-advantage randomized result on ordinary inputs.
 
 \section{The question and the claims}
 Our focus is the restricted class $\cl$ and verification of the reductions
@@ -79,7 +79,7 @@ if accuracy is required only on uniquely satisfiable inputs.
 \noindent Both results hold also for clauses of exactly three literals,
 for triples of distinct variables, and for the class $\cl$ below.
 The parameters are fixed before the algorithm is chosen. For ordinary
-3-SAT see Koch~\cite{Koch} and Mizohata~\cite{Mizohata}. Neither theorem
+3-SAT see Koch, Mizohata and Ren~\cite{Koch,Mizohata,Ren}. Neither theorem
 decides a class equality.
 
 \clearpage
@@ -142,49 +142,57 @@ sets use the uniform distribution. Set a Boolean variable to sign $+1$ for
 true and $-1$ for false. Negation reverses sign.
 
 \clearpage
-\subsection*{Overlap with two December 2026 preprints}
-\intro{Deterministic bounds.}
-For the natural 3-SAT witness, Bennet Luis Koch~\cite[Theorem~1]{Koch}
-states the equivalence to $\PP=\NP$ at radius
-$\lfloor N/2+c\sqrt{N\ln N}\rfloor$ for some absolute $c>0$.
-Eiichi Mizohata~\cite[Theorem~2.1]{Mizohata} gives the hard direction
-with $10^{-2}\sqrt{N\log_2 N}$ extra errors for sufficiently large $N$.
-Both preprints count auxiliary variables and allow clauses on three
-distinct variables. The resulting hardness also holds for the more
-general convention of exactly three literals per clause.
+\subsection*{Comparison with three December 2026 preprints}
+\intro{What the restriction changes.}
+An algorithm guaranteed to work only on $\cl$ can fail on every query
+outside $\cl$. Three distinct variables per clause do not suffice.
+For example, if there are $m$ clauses, the occurrence bound alone
+forces $3m\le 7N$. Replacing frequent variables with equal copies
+changes the Hamming score. For instance, three copies of a bit
+contribute $3$ to the score if the answer agrees on all three, but only
+$1$ for a two-to-one split in favor of that bit. We enforce the
+restrictions together and count every copy. We found no statement for this combined promise in
+the three preprints below.
 
-Even the single Walsh block in Section~4 of Koch's preprint suffices
-for this comparison. The $m$ code bits give a label with score at most
-$-\sqrt m$. The other $K=o(\sqrt m)$ positions add at most $K$, so
-$\sqrt m-K>2a\sqrt{m+K}$ eventually for any fixed $0<a<1/2$.
-Since $N^\alpha/\sqrt N\to0$, an approximator at either radius of
-Theorem~\ref{thm:d} eventually meets this Walsh guarantee. For bounded
-arity, checking all $2^N$ assignments costs polynomial time in the formula
-length.
+\intro{Deterministic bounds.}
+For ordinary 3-SAT, Koch~\cite[Theorem~1]{Koch} and
+Ren~\cite[Theorem~2]{Ren} give equivalences to $\PP=\NP$ with
+an additive allowance of order $\sqrt{N\log N}$ above half.
+Mizohata~\cite[Theorem~7.2]{Mizohata} gives hardness for each fixed
+$0\le\kappa<1/\sqrt{96}$ with $\kappa\sqrt{N\log_2 N}$ extra errors.
+Each positive coefficient eventually covers $N^\alpha$ in
+Theorem~\ref{thm:d}. At bounded arity one can check all assignments
+in polynomial time in the formula length. All three papers count
+auxiliary variables and allow triples of distinct variables.
 
 \intro{Randomized bounds.}
-Mizohata's Theorem~2.2 uses radius $\lfloor N/2+c\sqrt N\rfloor$ and
-success at least $\Phi(2c)+\varepsilon\le1$ for all sufficiently large $N$ and
-every uniquely satisfiable formula on $N$ variables, where $\Phi$ is the standard normal
-distribution function. Setting $c=0$ and $\varepsilon=p-1/2$ gives
-the hard direction of Theorem~\ref{thm:r} for ordinary formulas.
-An algorithm for all satisfiable inputs also meets the unique promise.
-Corollary~2.3 there states both half-distance equivalences. Amplifying the
-one-sided tests in its converse gives any fixed $p<1$ in our range.
-The vanishing worst-case gain over a uniform guess in Section~6 there is distinct
-from a fixed advantage.
+Ren's Theorem~2 allows a larger radius but requires failure probability
+at most $N^{-\gamma}$ for fixed $\gamma>0$ on satisfiable inputs.
+Mizohata's Theorem~7.2 also treats polynomially small failure.
+For comparison with Theorem~\ref{thm:r}, the key result is Mizohata's
+Theorem~2.2. At $c=0$ and $\varepsilon=p-1/2$ it gives hardness
+at half distance even on uniquely satisfiable ordinary inputs.
+Corollary~2.3 states both ordinary half-distance equivalences.
+Amplification in the converse gives any fixed $p<1$ in our range.
 
-\intro{Scope of this proof.}
-Koch compresses surviving patterns with three-part lookup tables.
-Mizohata also deletes whole residue classes in the deterministic argument
-and uses parity prediction in the randomized one. Here we bound deviations
-in the stored maps, enforce equality on cycles to control occurrences
-and connectivity, and use repeated queries after isolation.
-The ordinary statements alone give no guarantee that all queries lie
-in $\cl$. Both preprints describe Lean checks of selected steps.
-Appendix~\ref{app:lean} describes verification through the class
-equivalences. Our proofs use neither preprint as a premise. We make no
-claim of priority.
+\intro{Methods.}
+Ren prunes a list of prefixes. Koch uses three-part lookup tables.
+Mizohata also prunes residue classes and, in Appendix~A, tensors a
+fixed sign matrix. Here we bound deviations in stored maps, isolate
+the interaction of two addresses by a mixed difference, and use
+cycles of implications to control occurrences and connectivity.
+After isolation we prune by rejection frequency on repeated calls.
+
+\intro{Formal verification.}
+Koch supplies Lean proofs for the Walsh and elimination arguments.
+Ren's Section~10 describes finite search and score checks, with
+bit costs and complexity consequences treated in prose.
+Mizohata's Appendices~D and~F describe formal reductions and cost
+bounds. Section~F.5 identifies the remaining machine construction
+and composition time bound. Our Lean development proves the
+equivalences for explicit clocked machines, including $\cl$
+(Appendix~\ref{app:lean}). We use none of these preprints as a
+premise and make no claim of priority.
 
 \clearpage
 \section{Deleting ranks without choosing a witness}\label{sec:ranks}

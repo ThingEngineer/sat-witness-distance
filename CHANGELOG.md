@@ -1,3 +1,7 @@
+# 1.0.0-rc.2 · private
+
+Added Ren and updated the comparison with Mizohata to version 2.0. Revised the bibliography, chronology, overview and summary. The manuscript uses monochrome links. The theorem statements, proofs and verifier inputs are unchanged. Author review is ongoing.
+
 # 1.0.0-rc.1 · private
 
 Added the reserved software DOI and license notices, license texts and file map. Updated the verification record. The proof sources, scripts and mathematical text are unchanged. Final author review remains pending.

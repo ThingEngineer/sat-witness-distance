@@ -8,9 +8,9 @@ In 2013, Daniel Sheldon and Neal Young asked this question for a family of logic
 
 ## What was already known
 
-Preprints by [Bennet Luis Koch on 7 December 2026](https://doi.org/10.5281/zenodo.24950996) and [Eiichi Mizohata on 15 December 2026](https://doi.org/10.5281/zenodo.25232506) give stronger results for methods that must always win on ordinary 3-SAT puzzles. They allow even more wrong switches. Mizohata also covers methods that beat a coin flip by a fixed margin, even when only one setting works.
+[Koch](https://doi.org/10.5281/zenodo.24950996), [Mizohata](https://doi.org/10.5281/zenodo.25296885) and [Ren](https://doi.org/10.5281/zenodo.25249046) allow more errors for methods that must always win on ordinary 3-SAT puzzles. Mizohata also covers methods that beat a coin flip by a fixed margin, even when only one setting works.
 
-Both preprints describe computer checks of selected proof steps. This paper focuses on computer-checked proofs of the full reductions and puzzles with strict limits on how often each switch appears. In those puzzles, even after deleting any one switch, all the other switches and rules remain connected through shared conditions.
+All three report computer-checked arguments. Mizohata’s second version includes the finite reductions. Our Lean proof also checks the running time of the combined machines in our model. This paper focuses on computer-checked proofs of the full reductions and puzzles with strict limits on how often each switch appears. In those puzzles, even after deleting any one switch, all the other switches and rules remain connected through shared conditions.
 
 ## Turning rough guesses into a full solution
 
