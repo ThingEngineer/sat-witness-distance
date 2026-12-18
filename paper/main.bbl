@@ -30,6 +30,14 @@ Eiichi Mizohata.
 \newblock
   \href{https://doi.org/10.5281/zenodo.25296885}{doi:10.5281/zenodo.25296885}.
 
+\bibitem{MizohataFixed}
+Eiichi Mizohata.
+\newblock {Hamming} approximation of {3-SAT} witnesses for every fixed
+  coefficient.
+\newblock Zenodo preprint, version 1.0, 17 December 2026.
+\newblock
+  \href{https://doi.org/10.5281/zenodo.25312338}{doi:10.5281/zenodo.25312338}.
+
 \bibitem{Ren}
 Jiachen Ren.
 \newblock {Hamming} approximation for {3-SAT} at and beyond half distance.

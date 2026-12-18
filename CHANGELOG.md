@@ -1,10 +1,18 @@
+# 1.0.0 · 17 December 2026
+
+First release of the Lean formalization and verification materials. The accompanying paper includes the comparison with Koch, Mizohata and Ren. The formal statements, proofs and verifier inputs are unchanged from the final review candidate.
+
+# 1.0.0-rc.3 · private
+
+Added the reserved preprint DOI alongside the software DOI. Clarified that the finite case on page 3 bounds the number of variables. The original proof, bibliography and verification inputs are unchanged.
+
 # 1.0.0-rc.2 · private
 
-Added Ren and updated the comparison with Mizohata to version 2.0. Revised the bibliography, chronology, overview and summary. The manuscript uses monochrome links. The theorem statements, proofs and verifier inputs are unchanged. Author review is ongoing.
+Added Ren and updated the comparison with Mizohata to version 2.0. Revised the bibliography, chronology, overview and summary. The manuscript uses monochrome links. The theorem statements, proofs and verifier inputs are unchanged.
 
 # 1.0.0-rc.1 · private
 
-Added the reserved software DOI and license notices, license texts and file map. Updated the verification record. The proof sources, scripts and mathematical text are unchanged. Final author review remains pending.
+Added the reserved software DOI and license notices, license texts and file map. Updated the verification record. The proof sources, scripts and mathematical text are unchanged.
 
 # 0.5.0-pre.1 · private review
 

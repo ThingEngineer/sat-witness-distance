@@ -1,6 +1,6 @@
 # Approximating satisfying assignments beyond half
 
-**Private release candidate 1.0.0-rc.2 · 16 December 2026**
+**Version 1.0.0 · 17 December 2026**
 
 Joshua Campbell · Independent Researcher · [ORCID](https://orcid.org/0009-0005-8612-7487)
 
@@ -34,6 +34,6 @@ Why does that matter? A solver promised accuracy only on this family can fail on
 
 ## Citation and reuse
 
-The software DOI [`10.5281/zenodo.25254400`](https://doi.org/10.5281/zenodo.25254400) is reserved for the planned 1.0.0 release. It will resolve after publication. This candidate is unpublished. The paper will have its own citation.
+Cite the [preprint](https://doi.org/10.5281/zenodo.25358027) for the results and the [Lean artifact](https://doi.org/10.5281/zenodo.25254400) for the formalization and verification materials.
 
 [Apache-2.0](LICENSES/Apache-2.0.txt) covers the original software and proof sources. [CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers the original paper and documentation. See [license scopes and exclusions](LICENSE.md).

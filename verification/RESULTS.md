@@ -1,5 +1,5 @@
 # Preflight • 15 December 2026
-The proof core of this candidate is identical to the 0.5.0-pre.1 review build. A fresh Intel macOS replay of that build exited 0 in 1,250 seconds without a timing wrapper. All 1,919 verifier inputs are unchanged. The complete verifier output matched both earlier runs described below. No outside-host reproduction is claimed.
+The proof core of version 1.0.0 is identical to the 0.5.0-pre.1 review build. A fresh Intel macOS replay of that build exited 0 in 1,250 seconds without a timing wrapper. All 1,919 verifier inputs are unchanged. The complete verifier output matched both earlier runs described below. No outside-host reproduction is claimed.
 
 Fresh builds in separate temporary directories on one Intel Mac. No external replication claimed. Both runs reached PASS complete replay. The verifier output from package checks through completion agreed, excluding platform-specific preambles and timing. Lean 4.0.0 ec941735c80d, Python 3.13.5. All 1,863 original proof modules matched the preserved source.
 

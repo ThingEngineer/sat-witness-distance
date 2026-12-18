@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "Unpublished candidate. The software DOI 10.5281/zenodo.25254400 is reserved for the planned 1.0.0 release. Wait for publication before citing. See LICENSE.md for component scopes."
+message: "Cite this software for the Lean formalization. Cite the preprint 10.5281/zenodo.25358027 for the mathematical results. See LICENSE.md for component scopes."
+doi: "10.5281/zenodo.25254400"
 type: software
 license: Apache-2.0
 title: "Lean proof and verification materials for Approximating satisfying assignments beyond half"
-version: "1.0.0-rc.2"
+version: "1.0.0"
 authors:
   - family-names: Campbell
     given-names: Joshua

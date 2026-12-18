@@ -7,8 +7,8 @@
 pdftitle={Approximating satisfying assignments beyond half},
 pdfauthor={Joshua Campbell},pdfsubject={Mathematical overview}]{hyperref}
 \makeatletter
-\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}Approximating satisfying assignments beyond half\hfil Private review}\vskip5pt{\color{accent}\hrule height .48pt}}}\let\@evenhead\@oddhead
-\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}16 December 2026\hfil Proof artifact (reserved) \href{https://doi.org/10.5281/zenodo.25254400}{10.5281/zenodo.25254400}\hfil\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\def\ps@draft{\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}Approximating satisfying assignments beyond half\hfil Preprint}\vskip5pt{\color{accent}\hrule height .48pt}}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}Paper \href{https://doi.org/10.5281/zenodo.25358027}{10.5281/zenodo.25358027}\hfil Proof \href{https://doi.org/10.5281/zenodo.25254400}{10.5281/zenodo.25254400}\hfil\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfil\thepage}}\let\@evenfoot\@oddfoot}
 \def\ps@front{\ps@draft\def\@oddhead{}\let\@evenhead\@oddhead}
 \renewcommand\section{\@startsection{section}{1}{0pt}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.7ex plus -.3ex minus -.2ex}{.6ex plus .15ex}{\normalfont\large\sffamily\bfseries\color{ink}}}
@@ -34,7 +34,7 @@ pdfauthor={Joshua Campbell},pdfsubject={Mathematical overview}]{hyperref}
 \newcommand{\intro}[1]{\par\noindent\textbf{#1}\enspace}
 \begin{document}
 \thispagestyle{front}
-\noindent{\sffamily\small\bfseries\color{accent}MATHEMATICAL OVERVIEW\hfill PRIVATE REVIEW}\par
+\noindent{\sffamily\small\bfseries\color{accent}MATHEMATICAL OVERVIEW\hfill PREPRINT · 17 DEC 2026}\par
 \vspace{5pt}{\color{accent}\hrule height .7pt}\vspace{15pt}
 \noindent{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}Approximating satisfying assignments\\beyond half\par}
 \vspace{7pt}
@@ -76,11 +76,11 @@ For Sheldon and Young's question on ordinary 3-SAT,
 \href{https://doi.org/10.5281/zenodo.24950996}{Koch},
 \href{https://doi.org/10.5281/zenodo.25296885}{Mizohata} and
 \href{https://doi.org/10.5281/zenodo.25249046}{Ren}
-give stronger deterministic bounds. Their preprints also treat triples
-of distinct variables. Mizohata's Theorem~2.2 at $c=0$ covers fixed
-advantage even on unique inputs. Mizohata formalizes finite reductions in Lean.
-Here we focus on end-to-end verification and enforcing the restrictions
-on page 2 throughout candidate compression.
+give stronger deterministic bounds. Mizohata's Theorem~2.2 at $c=0$
+covers fixed advantage even on unique inputs. His
+\href{https://doi.org/10.5281/zenodo.25312338}{separate Theorem~7}
+treats five occurrences per variable deterministically. We verify our two
+equivalences for clocked machines under the restrictions on page 2.
 
 \clearpage
 \section*{1\quad How to remove candidates}

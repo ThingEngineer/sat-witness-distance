@@ -1,6 +1,6 @@
 # Reporting a discrepancy
 
-During private review use the agreed confidential channel. For a public version use its repository issue tracker only for material you are willing and authorized to make public. Follow [security guidance](SECURITY.md) for sensitive issues.
+Use the repository issue tracker only for material you are willing and authorized to make public. Follow [security guidance](SECURITY.md) for sensitive issues.
 
 Include the version and archive SHA-256, page or Lean declaration, expected and observed behavior, and the smallest example that exposes the difference. For a replay failure add platform, tool versions, command, exit code and the first failing check. Remove personal paths, account details, credentials and confidential logs.
 
